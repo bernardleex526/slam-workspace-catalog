@@ -1,6 +1,6 @@
 # 机器人算法导航：从感知到行动
 
-最近维护：**2026-11-28**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
+最近维护：**2026-11-29**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
 
 来源与版本依据见 [核验快照](SOURCES.md)。
 
@@ -79,6 +79,8 @@
 | [ROAM](https://github.com/leggedrobotics/roam) | 用 VLM 分析地形，再以开放词汇分割生成风险与可通行图，供腿式导航使用。 | [公开代码 MIT](https://github.com/leggedrobotics/roam#license)；模型依赖另计 | 公开仓库覆盖语义感知及 ROS 接口，不是论文整套运动控制栈；上游实地测试使用云端 VLM。 |
 | [DANIEL](https://github.com/itaim18/DANIEL) | 在树莓派 5 + Hailo-8L 上推理轻量单目相对深度，以地面接触几何转换障碍距离，并做建图与局部规划。 | [代码 MIT；发布权重、数据 CC BY-NC 4.0](https://raw.githubusercontent.com/itaim18/DANIEL/main/LICENSE) | 依赖相机和地面条件，上游提供 ONNX 视频回放及硬件在环例程；不等同于四足机身起伏或真实复杂场景的导航验证。 |
 | [FOCI](https://github.com/leggedrobotics/foci) | 用高斯表示机器人及环境，以重叠积分作为碰撞代价，优化带朝向的轨迹。 | [源码 MIT](https://raw.githubusercontent.com/leggedrobotics/foci/main/LICENSE)；场景资产与 MA27 求解器许可另核 | 上游示例需要现成的高斯场景和 MA27 授权。碰撞是软代价，不保证无碰撞；不是 Nav2 栅格地图的直接替代品。 |
+| [DWARL](https://github.com/nobleo/dwarl) | 差速底盘的实验性 Nav2 局部控制器：MuJoCo 训练，可在 Gazebo 测试并导出 ONNX。 | [代码 Apache-2.0](https://raw.githubusercontent.com/nobleo/dwarl/main/LICENSE)；不附训练好的导航策略 | [上游环境](https://nobleo.github.io/dwarl/ros/)为 Linux x86-64、ROS 2 Jazzy、Gazebo Harmonic。只替换局部控制器，不负责全局规划、定位或四足步态。 |
+| [MRPT Navigation 2.9.0](https://github.com/mrpt-ros-pkg/mrpt_navigation/releases/tag/2.9.0) | 独立 ROS 2 导航组件，提供 TPS-A* 与路径跟踪；支持多航点连续行驶与可选遇障等待。 | [规划器包标 BSD](https://raw.githubusercontent.com/mrpt-ros-pkg/mrpt_navigation/2.9.0/mrpt_tps_astar_planner/package.xml)；其余包及依赖逐项核对 | 本轮补录既有版本。障碍数据过期停驶依赖点云管线与跟踪器配置；不是 Nav2 插件，也不替代硬件保护。 |
 
 ## VLN：视觉语言导航
 
@@ -176,4 +178,6 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 
 2026-11-27：加入 FOCI 和 livox_gz_sim，当时共 **46 个入口**（含 5 个配套仿真、训练或测试工具）。见 [研究索引](../research/README.md)。
 
-2026-11-28：加入 Real2SimLab，当前共 **47 个入口**（含 6 个配套仿真、训练或测试工具）。见 [研究索引](../research/README.md)。
+2026-11-28：加入 Real2SimLab，当时共 **47 个入口**（含 6 个配套仿真、训练或测试工具）。见 [研究索引](../research/README.md)。
+
+2026-11-29：加入 DWARL 与 MRPT Navigation 2.9.0，当前共 **49 个入口**（含 6 个配套仿真、训练或测试工具）。见 [研究索引](../research/README.md)。

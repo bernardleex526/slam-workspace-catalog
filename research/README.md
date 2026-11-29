@@ -2,7 +2,7 @@
 
 常用算法与跨领域选型先看 [机器人算法导航](../robotics/README.md)。本页保留具体论文与待发布代码的追踪记录。
 
-最新检索日期：2026-11-28；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
+最新检索日期：2026-11-29；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
 首次补录包含近期论文和较早但目录尚未收录的算法，不等于全部在本日发布。
 
 ## 稠密视觉 SLAM / 3D 基础模型（核验 2026-11-17）
@@ -145,6 +145,17 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 
 仅加入链接与说明，不新增安装清单。
 
+## ROS 2 局部控制与航点跟踪（核验 2026-11-29）
+
+核验时 [arXiv Robotics](https://arxiv.org/list/cs.RO/new) 最新公告仍为 11 月 26 日，本轮收录有独立工程价值的公开代码与版本说明。
+
+| 工作 / 作者 | 公告或版本日期 | 核心思路与适用方向 | 官方代码、许可与验证边界 |
+|---|---|---|---|
+| [DWARL](https://github.com/nobleo/dwarl)，Nobleo Technology | [项目公告](https://discourse.openrobotics.org/t/introducing-dwarl-a-fast-reinforcement-learning-based-local-controller-for-nav2/60319)：2026-11-27，不等同于仓库首次提交 | 用 PPO 学习差速底盘局部控制，保留 Nav2 的全局规划；在 MuJoCo 训练，提供 Gazebo 测试与 ONNX 部署路径。 | Apache-2.0 源码已公开，不附预训练导航策略；作者说明奖励函数仍可能导致行驶抖动。[Gazebo 文档](https://nobleo.github.io/dwarl/gazebo/)默认使用仿真真值定位来隔离控制误差；要测定位误差对导航的影响，须切换外部定位并保证只有一个 map→odom 发布源。 |
+| [MRPT Navigation 2.9.0](https://github.com/mrpt-ros-pkg/mrpt_navigation/releases/tag/2.9.0)，MRPT 维护者 | 2026-11-14 上游发布，本轮补录 | TPS-A* 航点序列可连续行驶，并用 wait_if_blocked 在阻挡时等待而非绕行；点云管线可用 max_input_age 检测任一输入停止。 | 规划器包标 BSD；上游记录了障碍数据过期停驶、恢复后续航的集成测试。这是特定管线与跟踪器配置的行为，不能推断任意底盘兼容或替代独立急停；本目录未运行。 |
+
+仅加入链接与说明，不新增安装清单。
+
 ## 后续分类与纳入标准
 
 - 扩展方向：VLN、VLA、世界模型、导航规划、定位、运动控制；默认只加官方链接及说明，保留代码/模型/数据许可边界。
@@ -184,3 +195,5 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 - 2026-11-27：新增 FOCI 与 livox_gz_sim 的代码入口，另追踪 xFORM 与 Go2-W 单行自主导航实地评估。
 
 - 2026-11-28：新增 Real2SimLab 代码入口；MERLoc 与导航记忆可靠性研究均为论文追踪。
+
+- 2026-11-29：新增 DWARL 与 MRPT Navigation 2.9.0 的代码入口，区分真值定位下的控制测试与外部定位集成。
