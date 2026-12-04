@@ -103,6 +103,7 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 | [Isaac GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T) | 当前官方通用机器人 VLA 入口，含人形/操作任务适配和微调流程。 | 代码 Apache-2.0；权重 NVIDIA Open Model License | N1.7 为本次主分支版本；Cosmos-Reason2-2B 等底座有访问与许可要求。 |
 | [FORTH](https://github.com/Jordanlllll/FORTH) | 用于触觉抓握执行的前向代理、零阶更新和 SlipGuard 控制核心，不是完整视觉语言动作策略。 | [公开代码 MIT](https://raw.githubusercontent.com/Jordanlllll/FORTH/main/LICENSE)；权重另核 | NumPy 核心可独立查阅；公开仓库未包含完整 VLA、训练权重或论文仿真实验环境。 |
 | [DelayOPSD](https://github.com/present091/DelayOPSD) | 为异步执行的流式 VLA 训练延时适配策略：学生用较早观测，同步教师用执行时观测，在策略自己的 rollout 上蒸馏。 | [代码 Apache-2.0](https://raw.githubusercontent.com/present091/DelayOPSD/main/LICENSE)；基础模型与示范数据另核 | 有 π₀.₅、SmolVLA、Kinetix 和 YAM 代码路径；作者的蒸馏权重尚未发布，不能直接复用论文权重。 |
+| [Neso](https://github.com/molinx-ai/Neso) | 闭环视觉语言操作，直接输出末端控制指令。有 4B/27B 两档，适合比较推理成本与任务表现。 | [4B](https://huggingface.co/molinx-ai/Neso-4B) / [27B](https://huggingface.co/molinx-ai/Neso-27B) 权重均标 Apache-2.0；仓库代码许可未核实 | 有官方推理及评估代码；[论文](https://arxiv.org/abs/2612.02557)的 27B 真机实验是 OpenArm，不代表 B601 或 4B 兼容。 |
 
 ### VLA 配套训练与部署生态
 
@@ -181,3 +182,5 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 2026-11-28：加入 Real2SimLab，当时共 **47 个入口**（含 6 个配套仿真、训练或测试工具）。见 [研究索引](../research/README.md)。
 
 2026-11-29：加入 DWARL 与 MRPT Navigation 2.9.0，当前共 **49 个入口**（含 6 个配套仿真、训练或测试工具）。见 [研究索引](../research/README.md)。
+
+2026-12-04：加入 Neso，当前共 **50 个入口**（含 6 个配套仿真、训练或测试工具）。VIStream 仅在[研究索引](../research/README.md)追踪。

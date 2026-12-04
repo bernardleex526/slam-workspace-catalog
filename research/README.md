@@ -2,7 +2,7 @@
 
 常用算法与跨领域选型先看 [机器人算法导航](../robotics/README.md)。本页保留具体论文与待发布代码的追踪记录。
 
-最新检索日期：2026-12-03；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
+最新检索日期：2026-12-04；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
 首次补录包含近期论文和较早但目录尚未收录的算法，不等于全部在本日发布。
 
 ## 稠密视觉 SLAM / 3D 基础模型（核验 2026-11-17）
@@ -193,6 +193,15 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 
 仅新增研究索引和来源链接，不增加安装清单。
 
+## 视觉惯性稠密重建与机器人操作（核验 2026-12-04）
+
+| 工作 / 作者 | 论文日期 / 状态 | 核心思路与适用方向 | 官方代码、许可与验证边界 |
+|---|---|---|---|
+| [VIStream: Visual-Inertial Fusion with Streaming 3D Model for Robust Tracking and Dense Reconstruction](https://arxiv.org/abs/2612.04142)，Yuantai Zhang、Artem Voronov、Hongjia Zhai、Xingxing Zuo | 2026-12-02 v1，arXiv 预印本 | 在统一因子图中融合流式 3D 模型输出和视觉惯性估计；共享几何对齐与逐帧深度尺度用于吸收预测漂移，输出具备公制尺度的稠密重建。 | 作者报告 Oxford Spires 10 cm 阈值下重建 F1 从 0.16 到 0.45。[项目页](https://rcl-robotics.github.io/VIStream/)可访问，论文说明源码将发布，本轮未核实公开实现或代码许可；不是 LiDAR 里程计基线。 |
+| [Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning](https://arxiv.org/abs/2612.02557)，Kehan Li、Kun Xiang、Zesen Cheng 等 | 2026-12-01 v1，arXiv 预印本 | 从指令、RGB 和机器人状态生成末端控制指令并利用反馈闭环执行；27B 在仿真中通过强化学习后训练，4B 从成功轨迹蒸馏后继续强化学习。 | [官方仓库](https://github.com/molinx-ai/Neso)提供推理与评估实现，仓库代码许可未核实；[4B](https://huggingface.co/molinx-ai/Neso-4B)和[27B](https://huggingface.co/molinx-ai/Neso-27B)公开权重均标 Apache-2.0。论文的 27B 在四项 OpenArm 真机任务合计成功 12/40；不是 B601 或 4B 真机结果，本目录未运行。 |
+
+仅新增链接和说明，不增加安装清单。
+
 ## 后续分类与纳入标准
 
 - 扩展方向：VLN、VLA、世界模型、导航规划、定位、运动控制；默认只加官方链接及说明，保留代码/模型/数据许可边界。
@@ -242,3 +251,5 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 - 2026-12-02：追踪 LoGo 与 VLA 跨机器人迁移诊断，明确人形真机证据和仿真分析附件的范围。
 
 - 2026-12-03：追踪越野 MPPI 不确定性传播与四足伺服延迟诊断，区分仿真消融、真机行走结果与代码状态。
+
+- 2026-12-04：新增 Neso 的公开权重和推理评估入口；仅论文追踪 VIStream。
