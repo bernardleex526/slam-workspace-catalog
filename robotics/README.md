@@ -1,6 +1,6 @@
 # 机器人算法导航：从感知到行动
 
-最近维护：**2026-11-29**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
+最近维护：**2026-12-05**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
 
 来源与版本依据见 [核验快照](SOURCES.md)。
 
@@ -16,7 +16,7 @@
 
 | 你要做什么 | 建议先看的入口 | 不能省略的工作 |
 |---|---|---|
-| 机器狗离线 LiDAR/IMU 建图 | FAST-LIO2、FAST-LIVO2、GLIM | 时间同步、标定、数据格式及漂移评估 |
+| 机器狗离线 LiDAR/IMU 建图 | FAST-LIO2、FAST-LIVO2、GLIM；轻量 LIO 可对比 Super-LIO | 时间同步、标定、数据格式及漂移评估 |
 | 无 LiDAR 的四足定位研究 | AirLeg | 双目与 IMU 同步、关节及足端信号、机型运动学适配 |
 | Gazebo 中模拟 Livox 数据接口 | livox_gz_sim | 区分 MID-360 和 MID-360L；仿真接通不能代替真机时间戳和遮挡验证 |
 | ROS 2 地图定位与避障 | SLAM Toolbox / RTAB-Map + Nav2 + robot_localization | TF、地图坐标、底盘接口与安全停车 |
@@ -43,6 +43,7 @@
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
 | [FAST-LIO2](https://github.com/hku-mars/FAST_LIO) | LiDAR + IMU；迭代滤波式 LIO，适合作为实时里程计/建图基线。 | GPL-2.0 | 已有工作区；不能把里程计误当作带全局回环的完整 SLAM，检查雷达点时间和 IMU。 |
+| [Super-LIO](https://github.com/Liansheng-Wang/Super-LIO) | LiDAR + IMU；OctVox 紧凑地图与邻域搜索，适合和 FAST-LIO2 对比离线回放的漂移、CPU 与内存；官方另提供先验地图重定位入口。 | [GPL-3.0](https://github.com/Liansheng-Wang/Super-LIO/blob/ros2/LICENSE) | ROS 2 分支列出 Humble/Jazzy/Lyrical，依赖 `livox_ros_driver2` 消息接口并提供 MID-360 示例；未验证 MID-360L、S100 或构建运行，不是全局回环基线。 |
 | [FAST-LIVO2](https://github.com/hku-mars/FAST-LIVO2) | LiDAR + IMU + 相机，直接法多传感器融合；研究纹理与几何互补。 | GPL-2.0 | 已有工作区；需要更严格的相机/雷达/IMU 标定和同步。 |
 | [ORB-SLAM3](https://github.com/UZ-SLAMLab/ORB_SLAM3) | 单目/双目/RGB-D 与视觉惯性多地图 SLAM；经典视觉基线。 | GPL-3.0 | 查看官方数据集示例；视觉退化、初始化及外部 ROS wrapper 需单独核验。 |
 | [GLIM](https://github.com/koide3/glim) | 点云因子图定位建图，可选 GPU 加速；适合高质量 3D 地图工作流。 | MIT | 已有 ROS 2 工作区；GTSAM/gtsam_points、CUDA 与扩展模块需按版本匹配。 |
@@ -183,4 +184,6 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 
 2026-11-29：加入 DWARL 与 MRPT Navigation 2.9.0，当前共 **49 个入口**（含 6 个配套仿真、训练或测试工具）。见 [研究索引](../research/README.md)。
 
-2026-12-04：加入 Neso，当前共 **50 个入口**（含 6 个配套仿真、训练或测试工具）。VIStream 仅在[研究索引](../research/README.md)追踪。
+2026-12-04：加入 Neso，当时共 **50 个入口**（含 6 个配套仿真、训练或测试工具）。VIStream 仅在[研究索引](../research/README.md)追踪。
+
+2026-12-05：补录 Super-LIO，当前共 **51 个入口**（含 6 个配套仿真、训练或测试工具）。这是已发表的工程基线，不是今日新发布。
