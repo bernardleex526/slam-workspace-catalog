@@ -2,7 +2,7 @@
 
 常用算法与跨领域选型先看 [机器人算法导航](../robotics/README.md)。本页保留具体论文与待发布代码的追踪记录。
 
-最新检索日期：2026-12-05；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
+最新检索日期：2026-12-06；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
 首次补录包含近期论文和较早但目录尚未收录的算法，不等于全部在本日发布。
 
 ## 稠密视觉 SLAM / 3D 基础模型（核验 2026-11-17）
@@ -210,6 +210,13 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 | [RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos](https://arxiv.org/abs/2612.06297)，Mingfei Chen 等 | 2026-12-03 v1，arXiv 预印本 | 从第一视角视频和空间音频学习朝向说话者，并在规划中处理限时转头指令；在重建场景中做仿真后训练。 | [官方项目页](https://research.nvidia.com/labs/amri/projects/RoboLINE/)提供演示；作者在 Social-MP3D 零样本仿真报告加入转头要求后成功率 53.47% → 52.08%。G1 展示为仿真，不是真机证据；未核实公开实现或代码许可。 |
 | [Introspective Features for Failure Prediction in Vision-Language-Action Models](https://arxiv.org/abs/2612.06308)，Ziyao Shangguan、Ann Song、Tesca Fitzgerald | 2026-12-03 v1，arXiv 预印本 | WAIT 从注意力、隐状态及其时序关系构造失败预测特征，以回合结果监督预警；适合研究任务不重叠的评估。 | 评估覆盖三类 VLA 与 LIBERO 仿真。作者在目标回合误报率 10% 的阈值下，对正确检出的失败回合首次预警平均出现在进度 13.0%–13.6%；不等于所有失败均检出或真机安全保证。未核实公开实现或代码许可。 |
 
+## 退化场景里程计与四足执行感知导航（核验 2026-12-06）
+
+| 工作 / 作者 | 论文日期 / 状态 | 核心思路与适用方向 | 官方代码、许可与验证边界 |
+|---|---|---|---|
+| [TRaIL-Odom](https://arxiv.org/abs/2609.03561)，Chiyun Noh 等 | 2026-09-03 v1；作者标注 IEEE RA-L 2026 接收，本轮补录 | 连续时间 B 样条融合异步雷达、IMU 和 LiDAR；按 LiDAR 退化方向重加权 Doppler 观测。 | [ROS 2 实现](https://github.com/ChiyunNoh/TRaIL-Odom)为 MIT；[项目数据入口](https://chiyunnoh.github.io/TRaIL-Odom/#dataset)列出 6 段 ANYmal/Boxi 实测与全站仪棱镜位置参考。可选 Airfield1 作对照、BikeTunnel2 作退化压力场景；作者表中 FAST-LIO2 ATE 分别为 0.681 m 和 66.072 m。评估应对齐棱镜参考点和时间；未下载数据、核实数据许可或复跑。 |
+| [Learning Visual Navigation Policies through Differentiable Motion Prediction](https://arxiv.org/abs/2612.04842)，Longrui Yang 等 | 2026-12-03 v1，arXiv 预印本 | 用记录的底盘执行响应学习可微预测器，冻结后训练深度视觉 PointGoal 策略，显式考虑命令与实际运动的差异。 | [论文](https://arxiv.org/html/2612.04842v1#S4.SS5)的困难仿真组（750 个配对回合）中，目标区域内比例从 92.93% 到 95.20%，碰撞回合从 41 到 31；另有 Go2 + Jetson Orin NX 的 4 次真机记录。输出仅为前向速度与偏航角速度，未验证横移或轮步切换；未核实公开实现或代码许可。 |
+
 ## 后续分类与纳入标准
 
 - 扩展方向：VLN、VLA、世界模型、导航规划、定位、运动控制；默认只加官方链接及说明，保留代码/模型/数据许可边界。
@@ -263,3 +270,5 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 - 2026-12-04：新增 Neso 的公开权重和推理评估入口；仅论文追踪 VIStream。
 
 - 2026-12-05：补录 Super-LIO 公开实现；仅论文追踪 RoboLINE 与 WAIT，区分仿真、预警统计口径和实现公开状态。
+
+- 2026-12-06：补录 TRaIL-Odom 开源实现；仅论文追踪四足执行响应视觉导航，区分配对仿真与真机演示。

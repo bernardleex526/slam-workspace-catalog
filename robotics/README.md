@@ -1,6 +1,6 @@
 # 机器人算法导航：从感知到行动
 
-最近维护：**2026-12-05**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
+最近维护：**2026-12-06**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
 
 来源与版本依据见 [核验快照](SOURCES.md)。
 
@@ -43,6 +43,7 @@
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
 | [FAST-LIO2](https://github.com/hku-mars/FAST_LIO) | LiDAR + IMU；迭代滤波式 LIO，适合作为实时里程计/建图基线。 | GPL-2.0 | 已有工作区；不能把里程计误当作带全局回环的完整 SLAM，检查雷达点时间和 IMU。 |
+| [TRaIL-Odom](https://github.com/ChiyunNoh/TRaIL-Odom) | 毫米波雷达 + IMU + LiDAR 的连续时间里程计；LiDAR 几何约束弱时，按方向调整雷达 Doppler 约束。附隧道、开阔地等实测数据入口。 | [主体 MIT](https://github.com/ChiyunNoh/TRaIL-Odom/blob/main/LICENSE)；数据和依赖另核 | 上游测试 ROS 2 Humble / Zenoh。完整方法需要带 Doppler 的毫米波雷达；仅有 LiDAR + IMU 可考虑复用配套数据做对照，不是即插即用的单 LiDAR 方案。 |
 | [Super-LIO](https://github.com/Liansheng-Wang/Super-LIO) | LiDAR + IMU；OctVox 紧凑地图与邻域搜索，适合和 FAST-LIO2 对比离线回放的漂移、CPU 与内存；官方另提供先验地图重定位入口。 | [GPL-3.0](https://github.com/Liansheng-Wang/Super-LIO/blob/ros2/LICENSE) | ROS 2 分支列出 Humble/Jazzy/Lyrical，依赖 `livox_ros_driver2` 消息接口并提供 MID-360 示例；未验证 MID-360L、S100 或构建运行，不是全局回环基线。 |
 | [FAST-LIVO2](https://github.com/hku-mars/FAST-LIVO2) | LiDAR + IMU + 相机，直接法多传感器融合；研究纹理与几何互补。 | GPL-2.0 | 已有工作区；需要更严格的相机/雷达/IMU 标定和同步。 |
 | [ORB-SLAM3](https://github.com/UZ-SLAMLab/ORB_SLAM3) | 单目/双目/RGB-D 与视觉惯性多地图 SLAM；经典视觉基线。 | GPL-3.0 | 查看官方数据集示例；视觉退化、初始化及外部 ROS wrapper 需单独核验。 |
@@ -186,4 +187,6 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 
 2026-12-04：加入 Neso，当时共 **50 个入口**（含 6 个配套仿真、训练或测试工具）。VIStream 仅在[研究索引](../research/README.md)追踪。
 
-2026-12-05：补录 Super-LIO，当前共 **51 个入口**（含 6 个配套仿真、训练或测试工具）。这是已发表的工程基线，不是今日新发布。
+2026-12-05：补录 Super-LIO，当时共 **51 个入口**（含 6 个配套仿真、训练或测试工具）。这是已发表的工程基线，不是今日新发布。
+
+2026-12-06：补录 TRaIL-Odom，当前共 **52 个入口**（含 6 个配套仿真、训练或测试工具）。四足视觉导航预印本仅见[研究索引](../research/README.md)。
