@@ -1,6 +1,6 @@
 # 机器人算法导航：从感知到行动
 
-最近维护：**2026-12-06**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
+最近维护：**2026-12-07**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
 
 来源与版本依据见 [核验快照](SOURCES.md)。
 
@@ -43,6 +43,7 @@
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
 | [FAST-LIO2](https://github.com/hku-mars/FAST_LIO) | LiDAR + IMU；迭代滤波式 LIO，适合作为实时里程计/建图基线。 | GPL-2.0 | 已有工作区；不能把里程计误当作带全局回环的完整 SLAM，检查雷达点时间和 IMU。 |
+| [MapClosures](https://github.com/PRBonn/MapClosures) | 对齐地面后的 LiDAR 点云密度图回环；提供 C++ API 与 Python 会话内/跨会话工具，适合作为 Scan Context 一类方法的离线对照。 | [MIT](https://github.com/PRBonn/MapClosures/blob/main/LICENSE) | 接入时需明确局部子图、里程计和位姿图约束接口；重复走廊需测误回环，不是完整 LIO。 |
 | [TRaIL-Odom](https://github.com/ChiyunNoh/TRaIL-Odom) | 毫米波雷达 + IMU + LiDAR 的连续时间里程计；LiDAR 几何约束弱时，按方向调整雷达 Doppler 约束。附隧道、开阔地等实测数据入口。 | [主体 MIT](https://github.com/ChiyunNoh/TRaIL-Odom/blob/main/LICENSE)；数据和依赖另核 | 上游测试 ROS 2 Humble / Zenoh。完整方法需要带 Doppler 的毫米波雷达；仅有 LiDAR + IMU 可考虑复用配套数据做对照，不是即插即用的单 LiDAR 方案。 |
 | [Super-LIO](https://github.com/Liansheng-Wang/Super-LIO) | LiDAR + IMU；OctVox 紧凑地图与邻域搜索，适合和 FAST-LIO2 对比离线回放的漂移、CPU 与内存；官方另提供先验地图重定位入口。 | [GPL-3.0](https://github.com/Liansheng-Wang/Super-LIO/blob/ros2/LICENSE) | ROS 2 分支列出 Humble/Jazzy/Lyrical，依赖 `livox_ros_driver2` 消息接口并提供 MID-360 示例；未验证 MID-360L、S100 或构建运行，不是全局回环基线。 |
 | [FAST-LIVO2](https://github.com/hku-mars/FAST-LIVO2) | LiDAR + IMU + 相机，直接法多传感器融合；研究纹理与几何互补。 | GPL-2.0 | 已有工作区；需要更严格的相机/雷达/IMU 标定和同步。 |
@@ -132,6 +133,7 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 |---|---|---|---|
 | [Unitree RL Gym](https://github.com/unitreerobotics/unitree_rl_gym) | Unitree 官方强化学习训练与部署入口，适合四足/人形平台适配。 | BSD-3-Clause | 按机器人型号配置，检查 SDK/仿真版本；不是所有机型共享一个可直接上机策略。 |
 | [legged_gym + RSL-RL](https://github.com/leggedrobotics/legged_gym) | 并行仿真 + PPO 的腿式运动经典基线，适合理解 RL locomotion。 | legged_gym BSD-3-Clause；RSL-RL 另见上游 | 上游已迁向 Isaac Lab，旧仓库有限维护；[RSL-RL](https://github.com/leggedrobotics/rsl_rl) 版本需配套。 |
+| [Cyclotron / Asimov 1](https://github.com/menloresearch/cyclotron) | Asimov 1 人形步态的 Isaac Lab 训练、评估与导出实现，使用 PPO 和对抗式动作先验（AMP），可参考仿真与真机接口对齐。 | [主体 BSD-3-Clause](https://github.com/menloresearch/cyclotron/blob/main/LICENSE)；资产和依赖另核 | 上游提供固定依赖环境；人形并联踝、电机与动作接口不等同于 12+4 轮足，不能直接复用策略或训练参数。 |
 | [OCS2](https://github.com/leggedrobotics/ocs2) | 切换系统最优控制与 MPC；适合接触切换、腿式及移动操作控制研究。 | BSD-3-Clause | 需要动力学、约束和求解器调参；不是可直接代替电机驱动的通用控制器。 |
 | [ASAP](https://github.com/LeCAR-Lab/ASAP) | 对齐仿真与真实物理的人形敏捷全身技能学习，RSS 2025 代表路线。 | MIT（资产/数据另核） | 动作数据、机器人参数及部署依赖须准备；作者真机演示不等于本仓库安全验证。 |
 | [Motion Mamba 2.0](https://github.com/AIGeeksGroup/MotionMamba2.0) | 根据语言、历史动作及空间约束生成连续的人形参考运动；适合研究长时段运动生成。 | [代码 Apache-2.0](https://raw.githubusercontent.com/AIGeeksGroup/MotionMamba2.0/main/LICENSE)；权重和数据另核 | 上游说明使用 Linux、Python 3.11 与 NVIDIA CUDA；互动仿真另需 SONIC 和资产。不等同于可独立上机的低层控制器。 |
@@ -189,4 +191,6 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 
 2026-12-05：补录 Super-LIO，当时共 **51 个入口**（含 6 个配套仿真、训练或测试工具）。这是已发表的工程基线，不是今日新发布。
 
-2026-12-06：补录 TRaIL-Odom，当前共 **52 个入口**（含 6 个配套仿真、训练或测试工具）。四足视觉导航预印本仅见[研究索引](../research/README.md)。
+2026-12-06：补录 TRaIL-Odom，当时共 **52 个入口**（含 6 个配套仿真、训练或测试工具）。四足视觉导航预印本仅见[研究索引](../research/README.md)。
+
+2026-12-07：新增 Cyclotron / Asimov 1 和 MapClosures，当前共 **54 个入口**（含 6 个配套仿真、训练或测试工具）。

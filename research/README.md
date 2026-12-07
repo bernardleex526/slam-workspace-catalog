@@ -2,7 +2,7 @@
 
 常用算法与跨领域选型先看 [机器人算法导航](../robotics/README.md)。本页保留具体论文与待发布代码的追踪记录。
 
-最新检索日期：2026-12-06；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
+最新检索日期：2026-12-07；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
 首次补录包含近期论文和较早但目录尚未收录的算法，不等于全部在本日发布。
 
 ## 稠密视觉 SLAM / 3D 基础模型（核验 2026-11-17）
@@ -217,6 +217,13 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 | [TRaIL-Odom](https://arxiv.org/abs/2609.03561)，Chiyun Noh 等 | 2026-09-03 v1；作者标注 IEEE RA-L 2026 接收，本轮补录 | 连续时间 B 样条融合异步雷达、IMU 和 LiDAR；按 LiDAR 退化方向重加权 Doppler 观测。 | [ROS 2 实现](https://github.com/ChiyunNoh/TRaIL-Odom)为 MIT；[项目数据入口](https://chiyunnoh.github.io/TRaIL-Odom/#dataset)列出 6 段 ANYmal/Boxi 实测与全站仪棱镜位置参考。可选 Airfield1 作对照、BikeTunnel2 作退化压力场景；作者表中 FAST-LIO2 ATE 分别为 0.681 m 和 66.072 m。评估应对齐棱镜参考点和时间；未下载数据、核实数据许可或复跑。 |
 | [Learning Visual Navigation Policies through Differentiable Motion Prediction](https://arxiv.org/abs/2612.04842)，Longrui Yang 等 | 2026-12-03 v1，arXiv 预印本 | 用记录的底盘执行响应学习可微预测器，冻结后训练深度视觉 PointGoal 策略，显式考虑命令与实际运动的差异。 | [论文](https://arxiv.org/html/2612.04842v1#S4.SS5)的困难仿真组（750 个配对回合）中，目标区域内比例从 92.93% 到 95.20%，碰撞回合从 41 到 31；另有 Go2 + Jetson Orin NX 的 4 次真机记录。输出仅为前向速度与偏航角速度，未验证横移或轮步切换；未核实公开实现或代码许可。 |
 
+## 自研平台运动迁移与 LiDAR 回环（核验 2026-12-07）
+
+| 工作 / 作者 | 论文日期 / 状态 | 核心思路与适用方向 | 官方代码、许可与验证边界 |
+|---|---|---|---|
+| [What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoid](https://arxiv.org/abs/2612.03747)，Ariel Bowen Hu 等 | 2026-12-02 v1，arXiv 预印本；作者标注已投稿 RA-L | 在自研 Asimov 1 上先对齐并联关节传动、IMU 所在连杆和控制时序，再根据测量设置随机化。 | [Cyclotron](https://github.com/menloresearch/cyclotron)提供 BSD-3-Clause 训练评估代码。[论文](https://arxiv.org/html/2612.03747v1)报告同一策略在 3 台独立组装的同型人形上无需逐台调参；悬挂测得约 13 ms 的命令到运动起始延时不含无线链路，不能直接作为其他机器的延时配置。 |
+| [Efficiently Closing Loops in LiDAR-Based SLAM Using Point Cloud Density Maps](https://arxiv.org/abs/2501.07399)，Saurabh Gupta 等 | 2025-01-13 v1，2026-04-22 v2；作者仓库标注 IJRR 2026，本轮补录 | 地面对齐后将局部点云投影成保留密度信息的俯视图，以 ORB 检索并抑制重复结构造成的混淆。 | [MapClosures](https://github.com/PRBonn/MapClosures)为 MIT，提供 C++、Python 与可选位姿图优化。比较时固定里程计和关键帧，分别报告正确回环、误回环、地图变化；未验证 MID-360L 或与 SC-PGO 的接口。 |
+
 ## 后续分类与纳入标准
 
 - 扩展方向：VLN、VLA、世界模型、导航规划、定位、运动控制；默认只加官方链接及说明，保留代码/模型/数据许可边界。
@@ -272,3 +279,5 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 - 2026-12-05：补录 Super-LIO 公开实现；仅论文追踪 RoboLINE 与 WAIT，区分仿真、预警统计口径和实现公开状态。
 
 - 2026-12-06：补录 TRaIL-Odom 开源实现；仅论文追踪四足执行响应视觉导航，区分配对仿真与真机演示。
+
+- 2026-12-07：新增 Cyclotron 与 MapClosures 的代码入口，区分人形真机证据与轮足适配、回环模块与完整 SLAM。
