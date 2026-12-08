@@ -1,6 +1,6 @@
 # 机器人算法导航：从感知到行动
 
-最近维护：**2026-12-07**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
+最近维护：**2026-12-08**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
 
 来源与版本依据见 [核验快照](SOURCES.md)。
 
@@ -75,6 +75,7 @@
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
+| [Reeds–Shepp Marching](https://github.com/IbrahimSquared/reeds-shepp-marching) | 在二维占据栅格上为可前进、倒车且受最小转弯半径约束的底盘生成路径；C++20，规划方向不量化。 | [主体 Apache-2.0](https://github.com/IbrahimSquared/reeds-shepp-marching/blob/main/LICENSE)；第三方依赖另核 | 非 Nav2 即插即用插件；仅检查中心轨迹与栅格相交，不自动膨胀地图，也不验证车体轮廓。适合和 Smac Hybrid 做离线对照，不支持横移。 |
 | [Nav2（Smac / MPPI / RPP）](https://github.com/ros-navigation/navigation2) | ROS 2 导航系统，整合全局规划、控制器、行为树和恢复；工程选型入口。 | 多许可，按包核验 | Smac、MPPI、Regulated Pure Pursuit 是不同插件路线；需要地图/定位、costmap、TF 和底盘接口。 |
 | [MoveIt 2](https://github.com/moveit/moveit2) | 机械臂运动规划、运动学与碰撞检测框架；连接规划器和控制器。 | BSD-3-Clause（依赖另计） | 选择对应 ROS 发行版分支；需要 URDF/SRDF、关节约束和控制器。 |
 | [cuRobo](https://github.com/NVlabs/curobo) | CUDA 加速的机器人运动生成，适合并行 IK、碰撞感知轨迹规划。 | Apache-2.0（当前主分支） | 需要兼容 NVIDIA GPU/CUDA 与机器人碰撞模型；不是完整导航/底层伺服栈。 |
@@ -193,4 +194,6 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 
 2026-12-06：补录 TRaIL-Odom，当时共 **52 个入口**（含 6 个配套仿真、训练或测试工具）。四足视觉导航预印本仅见[研究索引](../research/README.md)。
 
-2026-12-07：新增 Cyclotron / Asimov 1 和 MapClosures，当前共 **54 个入口**（含 6 个配套仿真、训练或测试工具）。
+2026-12-07：新增 Cyclotron / Asimov 1 和 MapClosures，当时共 **54 个入口**（含 6 个配套仿真、训练或测试工具）。
+
+2026-12-08：加入 Reeds–Shepp Marching，当前共 **55 个入口**（含 6 个配套仿真、训练或测试工具）。FAR 仅见[研究索引](../research/README.md)。
