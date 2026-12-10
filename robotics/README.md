@@ -1,6 +1,6 @@
 # 机器人算法导航：从感知到行动
 
-最近维护：**2026-12-09**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
+最近维护：**2026-12-10**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
 
 来源与版本依据见 [核验快照](SOURCES.md)。
 
@@ -43,7 +43,7 @@
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
 | [FAST-LIO2](https://github.com/hku-mars/FAST_LIO) | LiDAR + IMU；迭代滤波式 LIO，适合作为实时里程计/建图基线。 | GPL-2.0 | 已有工作区；不能把里程计误当作带全局回环的完整 SLAM，检查雷达点时间和 IMU。 |
-| [SANA-map](https://github.com/Travimadox/SANA-map) | 文本提示指定作物类别，把 RGB-D 与外部位姿融合成米制多通道俯视语义图；适合温室作物行与障碍层研究。 | [代码 MIT](https://github.com/Travimadox/SANA-map/blob/main/LICENSE)；依赖另核 | 示例需 CUDA 和 ZED SDK，可用 ZED 2i 或录制的 SVO。公开实现不含论文导航策略或评估代码；位姿漂移会扭曲地图，不替代 SLAM 或 Nav2 局部避障。 |
+| [SANA-map](https://github.com/Travimadox/SANA-map) | 文本提示指定作物类别，把 RGB-D 与外部位姿融合成米制多通道俯视语义图；适合温室作物行与障碍层研究。 | [代码 MIT](https://github.com/Travimadox/SANA-map/blob/main/LICENSE)；依赖另核 | 示例需 CUDA 和 ZED SDK，可用 ZED 2i 或录制的 SVO。公开实现不含论文导航策略或评估代码；位姿漂移会扭曲地图。[当前代码](https://github.com/Travimadox/SANA-map/blob/main/sana_map/run.py#L819-L878)按邻帧平移小于 1 cm 复用掩膜，不检查偏航或掩膜年龄；慢移和原地转向先做新鲜掩膜对照。不替代 SLAM 或局部避障。 |
 | [MapClosures](https://github.com/PRBonn/MapClosures) | 对齐地面后的 LiDAR 点云密度图回环；提供 C++ API 与 Python 会话内/跨会话工具，适合作为 Scan Context 一类方法的离线对照。 | [MIT](https://github.com/PRBonn/MapClosures/blob/main/LICENSE) | 接入时需明确局部子图、里程计和位姿图约束接口；重复走廊需测误回环，不是完整 LIO。 |
 | [TRaIL-Odom](https://github.com/ChiyunNoh/TRaIL-Odom) | 毫米波雷达 + IMU + LiDAR 的连续时间里程计；LiDAR 几何约束弱时，按方向调整雷达 Doppler 约束。附隧道、开阔地等实测数据入口。 | [主体 MIT](https://github.com/ChiyunNoh/TRaIL-Odom/blob/main/LICENSE)；数据和依赖另核 | 上游测试 ROS 2 Humble / Zenoh。完整方法需要带 Doppler 的毫米波雷达；仅有 LiDAR + IMU 可考虑复用配套数据做对照，不是即插即用的单 LiDAR 方案。 |
 | [Super-LIO](https://github.com/Liansheng-Wang/Super-LIO) | LiDAR + IMU；OctVox 紧凑地图与邻域搜索，适合和 FAST-LIO2 对比离线回放的漂移、CPU 与内存；官方另提供先验地图重定位入口。 | [GPL-3.0](https://github.com/Liansheng-Wang/Super-LIO/blob/ros2/LICENSE) | ROS 2 分支列出 Humble/Jazzy/Lyrical，依赖 `livox_ros_driver2` 消息接口并提供 MID-360 示例；未验证 MID-360L、S100 或构建运行，不是全局回环基线。 |
@@ -200,3 +200,5 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 2026-12-08：加入 Reeds–Shepp Marching，当时共 **55 个入口**（含 6 个配套仿真、训练或测试工具）。FAR 仅见[研究索引](../research/README.md)。
 
 2026-12-09：加入 SANA-map，当前共 **56 个入口**（含 6 个配套仿真、训练或测试工具）。GEAR-Nav 仅见[研究索引](../research/README.md)。
+
+2026-12-10：补充 SANA-map 的掩膜复用限制；目录仍为 **56 个入口**。ROS 2 的 MOLA 条目只更新上游版本说明。

@@ -21,7 +21,9 @@
 | 导航 | Navigation2 |
 | 自动驾驶 | Autoware |
 
-上游版本提示（2026-11-22 核验）：[MOLA 3.6.0](https://github.com/MOLAorg/mola/releases/tag/3.6.0) 的 [11 月 20 日变更日志](https://docs.mola-slam.org/latest/changelog.html) 记录 `mola_bridge_ros2` 支持按话题设置 `odometry_as_robot_pose_observation`，可将用于平面运动的轮式里程计与 SE(3) 激光或视觉里程计一并融合。本目录仍按既有清单跟踪 `develop`，未在本轮锁定或实测该版本。
+上游版本提示（2026-11-22 核验）：[MOLA 3.6.0](https://github.com/MOLAorg/mola/releases/tag/3.6.0) 的 [11 月 20 日变更日志](https://docs.mola-slam.org/latest/changelog.html) 记录 `mola_bridge_ros2` 支持按话题设置 `odometry_as_robot_pose_observation`，可将用于平面运动的轮式里程计与 SE(3) 激光或视觉里程计一并融合。本目录仍按既有清单跟踪 `develop`，未在该轮锁定或实测该版本。
+
+上游组件更新（2026-12-10 核验）：[mola_lidar_odometry 3.7.0](https://github.com/MOLAorg/mola_lidar_odometry/releases/tag/3.7.0)（[12 月 1 日变更日志](https://github.com/MOLAorg/mola_lidar_odometry/blob/3.7.0/CHANGELOG.rst)）调整了初始全局搜索后的位姿推进：改用配置的相对里程计源，未配置则假设静止。ROS 2 launch 接入外部里程计时会自动设置相应来源。用同一先验地图与 bag 对比静止、搜索期间移动两种初始化情形，分别记录是否输入外部里程计和首个有效位姿。此处是独立组件版本，不代表整个 MOLA 栈同步升级；清单未变，也未实测。
 
 状态和用途见 [`catalog.tsv`](catalog.tsv)。
 
