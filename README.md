@@ -13,6 +13,8 @@
 
 ## 最新维护
 
+- 2026-12-11：追踪跨传感器开放词汇 LiDAR 分割与作物遮挡视角选择；补充 [MOLA 移动中初始化](ros2/README.md) 的里程计时间覆盖限制。见 [研究追踪](research/README.md)。
+
 - 2026-12-10：补充 [MOLA LiDAR Odometry 3.7.0](ros2/README.md) 上游版本说明，追踪 AERIS-SLAM 与 VLA-HIL，并补充 SANA-map 慢速移动及转向的接入限制。见 [研究追踪](research/README.md)。
 
 - 2026-12-09：新增 SANA-map 农业语义建图实现，追踪 GEAR-Nav 四足视觉导航。见 [研究追踪](research/README.md)。
