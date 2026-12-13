@@ -13,6 +13,8 @@
 
 ## 最新维护
 
+- 2026-12-13：补录轮足故障恢复 ReLimb 与跨人形运动跟踪 CanonMimic，区分轮足真机实验、未见人形模型仿真与代码发布状态。见 [研究追踪](research/README.md)。
+
 - 2026-12-12：追踪 WarpVox 回环后稠密地图修正、BriLL 高度图运控与 FACT 的 MPPI 动力学日志筛选；区分论文、占位仓库和许可未核实的源码。见 [研究追踪](research/README.md)。
 
 - 2026-12-11：追踪跨传感器开放词汇 LiDAR 分割与作物遮挡视角选择；补充 [MOLA 移动中初始化](ros2/README.md) 的里程计时间覆盖限制。见 [研究追踪](research/README.md)。
