@@ -1,6 +1,6 @@
 # 机器人算法导航：从感知到行动
 
-最近维护：**2026-12-10**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
+最近维护：**2026-12-22**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
 
 来源与版本依据见 [核验快照](SOURCES.md)。
 
@@ -152,6 +152,7 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 | [let_ros](https://github.com/ChengziHuang/let_ros) | 在固定节点图内用模拟时钟和明确的回调/通信延时，对 ROS 2 应用做确定性模拟、并行测试与输出对照。 | [Apache-2.0](https://raw.githubusercontent.com/ChengziHuang/let_ros/main/LICENSE) | 上游示例使用 Ubuntu 24.04 / ROS 2 Jazzy；需配置节点图和时序。不是对任意 DDS 节点或 rosbag 自动提供确定性。 |
 | [livox_gz_sim](https://github.com/mathaimp/livox_gz_sim) | 社区 Gazebo Harmonic 插件，模拟 Livox MID-360/HAP 非重复扫描和逐点时间，发布与驱动格式对齐的 CustomMsg 或 PointCloud2。 | [源码 MIT](https://raw.githubusercontent.com/mathaimp/livox_gz_sim/main/LICENSE)；上游注明扫描图样另保留 Livox MIT 许可 | 文档目标为 ROS 2 Jazzy，依赖 OpenGL GPU；仅模拟单回波，动态物体按扫描分片采样。未核实支持 MID-360L 或 Humble，不替代真机回放。 |
 | [Real2SimLab](https://github.com/Real2SimHub/Real2SimLab) | 为视频到可执行仿真任务提供统一评估入口，运行提交的程序并沿用各基准原有评分器。 | [平台源码 Apache-2.0](https://raw.githubusercontent.com/Real2SimHub/Real2SimLab/main/LICENSE)；外部基准与数据按原条款 | Python 3.11+，按上游要求在 Docker 等隔离环境内运行；不附带学习训练器或权重，不是 SLAM 或 Gazebo 导航验收基准。 |
+| [spot_ros2_ws](https://github.com/AlaaRadhwan/spot_ros2_ws) | Spot 类四足的 PPO 步态与 ROS 2 Jazzy/Gazebo 集成参考，串接 ros2_control、SLAM Toolbox、AMCL 和 Nav2 MPPI Omni。 | [项目自身代码 Apache-2.0](https://github.com/AlaaRadhwan/spot_ros2_ws/blob/77a94508bfdb3489f8c0613b35511274df3c876e/LICENSE)；外部部件、资产和模型按各自条款 | 作者仅在仿真展示侧移和导航，未在实体机器人验证。[示例配置](https://github.com/AlaaRadhwan/spot_ros2_ws/blob/77a94508bfdb3489f8c0613b35511274df3c876e/src/spot_navigation/config/spot_nav2.yaml#L69-L119)支持横向速度，但仍要求 10 秒内移动超过 0.5 m；0.04 m/s 的直线横移在 10 秒只走 0.40 m，不能照搬进低速横移验收。 |
 
 ## 持续维护规则
 
@@ -202,3 +203,5 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 2026-12-09：加入 SANA-map，当前共 **56 个入口**（含 6 个配套仿真、训练或测试工具）。GEAR-Nav 仅见[研究索引](../research/README.md)。
 
 2026-12-10：补充 SANA-map 的掩膜复用限制；目录仍为 **56 个入口**。ROS 2 的 MOLA 条目只更新上游版本说明。
+
+2026-12-22：补录 spot_ros2_ws 仿真集成参考，共 **57 个入口**（含 7 个配套仿真、训练或测试工具）。未新增 workspace manifest。
