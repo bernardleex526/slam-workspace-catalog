@@ -1,6 +1,6 @@
 # 机器人算法导航：从感知到行动
 
-最近维护：**2026-12-22**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
+最近维护：**2026-12-23**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
 
 来源与版本依据见 [核验快照](SOURCES.md)。
 
@@ -96,6 +96,7 @@ VLN 解决“根据语言去哪里、下一步怎么走”；应与可靠定位�
 | [NaVILA](https://github.com/AnjieCheng/NaVILA) | 腿式机器人视觉语言动作导航；机器狗语言指令执行的代表研究。 | 代码 Apache-2.0；底座/权重另核 | 官方实现和模型入口；按上游部署流程适配，不能假定任意机器狗直接可用。 |
 | [StreamVLN](https://github.com/InternRobotics/StreamVLN) | 连续视频与长时记忆的在线 VLN；提供 Go2 部署资料。 | CC-BY-NC-SA-4.0，非商业 | 源码可用但有非商用限制；Habitat、LLaVA-Video 与数据条款另计。 |
 | [InternNav](https://github.com/InternRobotics/InternNav) | 包含 InternVLA-N1、NavDP 等的导航平台，适合比较与闭环评估。 | 代码 MIT；InternData-N1 非商业 | 不是单一算法；部分模块标 coming soon，不能把整个平台视为全部已发布。 |
+| [Canvas-VLN](https://github.com/Haidarshow/Canvas-VLN) | 将未来像素轨迹的短段执行结果回写到历史视觉记忆，研究长程语言导航中的执行反馈。 | [项目代码 MIT](https://github.com/Haidarshow/Canvas-VLN/blob/main/LICENSE)；模型、权重与 Habitat/Matterport3D 数据另核 | 已公开评估源码和固定依赖配置；权重下载与许可、完整 ROS 部署未核实。作者真机为双 D455、差速底盘及 RTX 5090，不是轮足横移验证。 |
 
 ## VLA：视觉语言动作
 
@@ -205,3 +206,5 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 2026-12-10：补充 SANA-map 的掩膜复用限制；目录仍为 **56 个入口**。ROS 2 的 MOLA 条目只更新上游版本说明。
 
 2026-12-22：补录 spot_ros2_ws 仿真集成参考，共 **57 个入口**（含 7 个配套仿真、训练或测试工具）。未新增 workspace manifest。
+
+2026-12-23：新增 Canvas-VLN 公开评估代码入口，共 **58 个入口**（含 7 个配套仿真、训练或测试工具）。未新增 workspace manifest。
