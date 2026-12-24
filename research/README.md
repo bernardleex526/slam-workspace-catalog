@@ -2,7 +2,7 @@
 
 常用算法与跨领域选型先看 [机器人算法导航](../robotics/README.md)。本页保留具体论文与待发布代码的追踪记录。
 
-最新检索日期：2026-12-23；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
+最新检索日期：2026-12-24；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
 首次补录包含近期论文和较早但目录尚未收录的算法，不等于全部在本日发布。
 
 ## 稠密视觉 SLAM / 3D 基础模型（核验 2026-11-17）
@@ -299,6 +299,18 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 | [TerraPlan](https://arxiv.org/abs/2612.34900)，Zhenfeng Gan 等 | 2026-12-21 v1，12-22 公布；arXiv 预印本 | 从经历学习地形通行成本，保留坡度信息并根据探测结果重新规划。作者在用于模型选择的 272 个履带车仿真目标上报告 PF-Policy 93.75%、几何规划 87.50%、强化学习 92.28%。 | 未核实官方公开代码或许可；所列 272 目标并非独立盲测，履带策略不等于轮足平台或 Nav2 插件。 |
 | [GradPlanner / I2G](https://arxiv.org/abs/2612.31010)，Anton Pollak 等 | 2026-12-18 v1；arXiv 预印本 | 从优化器轨迹学习辅助代价，改善困难地形局部规划；作者展示 ANYmal-D 的 U 形与 S 形两个案例。 | [作者项目页](https://acpoll.github.io/research/learning-based-cost-functions/)标注代码待发布，报告 Orin 上约 0.45 Hz，对比该研究的 MPPI 约 0.7 Hz；不是 Nav2 实时频率或轮足性能保证。 |
 
+## IMU 学习、LiDAR 数据修正、共享语义导航与机械臂动力学（核验 2026-12-24）
+
+| 工作 / 作者 | 论文日期 / 状态 | 核心思路与适用方向 | 官方代码、许可与验证边界 |
+|---|---|---|---|
+| [KISS-IMU: Self-supervised Inertial Odometry with Motion-balanced Learning and Uncertainty-aware Inference](https://arxiv.org/abs/2603.06205)，Jiwon Choi 等 | 2026-03-06 v1，作者标注 ICRA 2026；本次补录 [main 7807066](https://github.com/sparolab/KISS-IMU/tree/7807066b995634da6c7f806dfab4ff8e75b92a31)（2026-11-30） | 以 LiDAR 里程计提供伪标签，自监督去噪 IMU；在线版本按运动分布重权，在轨迹中途接入修正 IMU | [BSD-3-Clause 源码](https://github.com/sparolab/KISS-IMU/blob/7807066b995634da6c7f806dfab4ff8e75b92a31/LICENSE)，原论文复现用 [icra2026](https://github.com/sparolab/KISS-IMU/tree/icra2026) 分支。在线版 README 的 DiTer Forest_new 单序列（310 m、471 s），原始 IMU+PGO 对齐 ATE 0.295 m、按测得训练耗时在 171 s 切换为 0.250 m；复用该序列首 30 s 训练出的 checkpoint 在 30 s 切换为 0.180 m。后者非独立训练或跨场景验证；该次作者测得训练耗时为 141 s，不能忽略。权重及数据许可、MID-360L 接入未核实。 |
+| [The Bend Is in the Data: Apparent Beam Elevation Offsets in Six Public LiDAR Datasets, Estimated from Gravity](https://arxiv.org/abs/2612.28101v3)，Jose Luis Blanco-Claraco | 2026-12-17 v1，2026-12-21 v3，arXiv 预印本 | 将旋转式 LiDAR 仰角偏置作为数据侧误差，用重力约束估计校正量；相同修正点云可供不同 LIO 对照回放 | [MOLAorg/lidar_bag_correction](https://github.com/MOLAorg/lidar_bag_correction) 的 [5477b6d](https://github.com/MOLAorg/lidar_bag_correction/tree/5477b6d237aeffd925c36606fc6f442d14df25e8)（12-06）为 BSD-3-Clause，输出独立 bag 副本保留消息时间；只修仰角，不修整套时空标定。作者在有水平参考的留出序列上改善 116/118 方法-序列的弯曲；119 对的绝对位置误差有 90 对降幅超过 3%、9 对升幅超过 3%；其中 FoMo 的 GNSS 参考精度未知，同一序列的多方法对照不独立。不能将数据集偏置直接套用到非重复扫描 MID-360L。 |
+| [SemBridge: Shared Semantic Mapping for Navigation across Heterogeneous Robots](https://arxiv.org/abs/2612.22314)，Yaxuan Wang 等 | 2026-12-14 v1，arXiv 预印本 | 共享语义地点、地标与拓扑关系，接收机器人以自身观测重规划，不直接重放源机器人控制 | [原文](https://arxiv.org/html/2612.22314v1)报告 100 次模拟救援中 SemBridge 80 次成功、Segment-Based 48 次；G1→Go2 办公室路径复用是独立初步真机实验，不是同组成功率。[作者匿名代码入口](https://anonymous.4open.science/r/Crist)未核实文件树及许可，只追踪论文。共享地标在接收端仍须检查地图版本、局部障碍和实际通行情况，不代表已实现多机路权。 |
+| [RAC-Nav: Benchmarking and Improving Social Robot Navigation in Dynamic Human Environments](https://arxiv.org/abs/2612.28726)，Mengyang Li 等 | 2026-12-17 v1，arXiv 预印本 | 将到达、无接触和规则遵从分开评估，异步缓冲与预测守卫处理云端推理延迟 | 作者的 Astra 配对基准中，阻塞执行在暂停仿真时的无接触到达率为 17.2%，实时运行时 6.3%；异步缓冲加守卫的实时结果为 32.8%。不是 M20 真机结果。作者[项目页](https://rac-nav.github.io/)本轮未能核实代码及许可；仅论文追踪。闭环仿真应在注入延迟时继续步进，暂停仿真单独作为对照。 |
+| [reBot-DM Parameter Identification & Dynamics Control](https://wiki.seeedstudio.com/rebot_arm_b601_dm_parameter_identification/)，Seeed Studio 工程文档 | 官方 Wiki 标记 2026-12-20 更新，非论文 | B601-DM 静态与两阶段动力学辨识、重力补偿、轨迹前馈和物理可行 URDF 导出，适合运控建模研究 | [文档关联实现](https://github.com/hopcan/Parameter-Identification)含静态、动态源码，仓库许可未核实，暂作工程资料链接，不加入安装清单。先离线核查轨迹、关节 ID/正方向/限位及时间戳；硬件采集、重力补偿与返零行为涉及真实运动，须独立安全验收。未下载权重、采集数据或试运行。 |
+
+本轮仅核验链接、源码目录与作者说明；不复制源码、不训练、不操作或评测真机。MOLA 工具是数据处理配套，不是新增 SLAM 算法；KISS-IMU 当前主分支与论文版要分开评估。
+
 ## 更新记录
 
 - 2026-11-17：首次建立研究索引；记录 2 篇 2026 年 11 月论文的待发布代码状态，
@@ -358,3 +370,5 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 - 2026-12-22：追踪 FLORES、SCOUT 与 Go2 Edu 葡萄园离线感知；分别注明真机实验、代码状态和离线证据边界。
 
 - 2026-12-23：收录 Canvas-VLN 公开评估代码，追踪 Nav2/Alpamayo 归档仿真基准、TerraPlan 与 GradPlanner；未运行上游实现。
+
+- 2026-12-24：补录 KISS-IMU 在线版和 LiDAR 仰角数据修正工具；追踪 SemBridge、RAC-Nav 与 B601-DM 动力学辨识工程资料，区分训练成本、模拟评估、实机演示及许可状态。

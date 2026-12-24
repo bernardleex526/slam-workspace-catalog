@@ -1,6 +1,6 @@
 # 机器人算法导航：从感知到行动
 
-最近维护：**2026-12-23**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
+最近维护：**2026-12-24**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
 
 来源与版本依据见 [核验快照](SOURCES.md)。
 
@@ -62,6 +62,7 @@
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
+| [KISS-IMU（在线版）](https://github.com/sparolab/KISS-IMU) | 由当前序列的 LiDAR 里程计生成伪标签，按运动模式均衡训练 IMU 去噪器，再接入滑窗 LiDAR-IMU 位姿图；适合比较原始与学习修正 IMU 的里程计。 | [代码 BSD-3-Clause](https://github.com/sparolab/KISS-IMU/blob/7807066b995634da6c7f806dfab4ff8e75b92a31/LICENSE)；数据与权重另核 | 上游 [main](https://github.com/sparolab/KISS-IMU/blob/7807066b995634da6c7f806dfab4ff8e75b92a31/README.md) 与 ICRA 2026 论文分支不同，先用 DiTer 的 Ouster+IMU 文件回放；需适配点云、IMU 单位、外参及时间偏移。30 秒是取样窗口，不是训练耗时；未验证 MID-360L 或真机实时性能。 |
 | [robot_localization](https://github.com/cra-ros-pkg/robot_localization) | EKF/UKF 融合轮速、IMU、GNSS/里程计；估计机器人状态。 | BSD（见 LICENSE） | 已有 ROS 2 工作区；不生成地图，必须配置协方差、坐标系和时间戳。 |
 | [AMCL（Nav2）](https://github.com/ros-navigation/navigation2/tree/main/nav2_amcl) | 粒子滤波的 2D 激光地图定位；适合已有栅格地图。 | 按包 LICENSE/package.xml | Nav2 的组成模块，不是另一个独立导航栈；检查初始位姿和激光模型。 |
 | [Hierarchical Localization / hloc](https://github.com/cvg/Hierarchical-Localization) | 图像检索、局部特征匹配及几何定位；用于视觉重定位研究。 | Apache-2.0 | 需参考图像/重建地图；特征模型及权重条款独立，不是开箱即用的在线里程计。 |
@@ -147,6 +148,7 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
+| [lidar_bag_correction](https://github.com/MOLAorg/lidar_bag_correction) | 离线复制 ROS 1 bag、ROS 2 MCAP/SQLite3 记录，并修正指定 PointCloud2 的旋转式 LiDAR 光束仰角；统一输入，便于多种 LIO 公平比较。 | [BSD-3-Clause](https://github.com/MOLAorg/lidar_bag_correction/blob/5477b6d237aeffd925c36606fc6f442d14df25e8/LICENSE) | [上游说明](https://github.com/MOLAorg/lidar_bag_correction/blob/5477b6d237aeffd925c36606fc6f442d14df25e8/README.md)要求传感器坐标系、float32 XYZ；按 ring 修正需对应字段。先小窗口 dry-run，留原始包并独立检查时间戳/TF；非零起始窗口可能缺 /tf_static。不是 SLAM 或通用 MID-360L 标定方案。 |
 | [Isaac Lab](https://github.com/isaac-sim/IsaacLab) | 机器人强化/模仿学习的统一仿真训练框架；新腿式学习项目的重要入口。 | 主体 BSD-3-Clause；mimic 扩展 Apache-2.0；仿真器/资产另计 | 检查后端、GPU、操作系统及资产依赖；不能把训练成功当作 sim-to-real 已通过。 |
 | [MuJoCo Playground](https://github.com/google-deepmind/mujoco_playground) | 基于 MuJoCo 的机器人学习环境及仿真/真实示例。 | Apache-2.0（外部资产另计） | 按官方示例准备加速与模型依赖；任务和真机适配覆盖不是普适保证。 |
 | [LocoMuJoCo v1.2.0](https://github.com/robfiras/loco-mujoco/releases/tag/v1.2.0) | 全身控制的模仿与强化学习基准，覆盖人形、骨骼模型与四足；提供 MuJoCo、MJX、MjWarp 后端。 | [项目代码 MIT](https://raw.githubusercontent.com/robfiras/loco-mujoco/v1.2.0/LICENSE)；数据和模型另核 | 该版本新增 SuperMimicJax，支持 MuJoCo 4；MjWarp 不支持逐环境写入高度场。不是现成真机控制器。 |
@@ -208,3 +210,5 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 2026-12-22：补录 spot_ros2_ws 仿真集成参考，共 **57 个入口**（含 7 个配套仿真、训练或测试工具）。未新增 workspace manifest。
 
 2026-12-23：新增 Canvas-VLN 公开评估代码入口，共 **58 个入口**（含 7 个配套仿真、训练或测试工具）。未新增 workspace manifest。
+
+2026-12-24：补录 KISS-IMU 在线版与 lidar_bag_correction 离线数据校正工具，共 **60 个入口**（含 8 个配套仿真、训练或测试工具）。其余论文及机械臂工程资料只见[研究索引](../research/README.md)，不新增 workspace manifest。

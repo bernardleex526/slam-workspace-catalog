@@ -3,7 +3,7 @@
 机器人算法选型与研究导航，覆盖 **VLN、世界模型、建图、导航、定位、VLA 与运动控制**。
 同时保留按需获取、隔离编译的 SLAM **workspace catalog**，不复制第三方源码。
 
-👉 **先看 [机器人算法分类导航](robotics/README.md)**：58 个选型入口，说明用途、许可、接入前提与限制。
+👉 **先看 [机器人算法分类导航](robotics/README.md)**：60 个选型入口，说明用途、许可、接入前提与限制。
 新领域默认以链接和说明收录，不要求下载完整仓库。原 ROS 1 / ROS 2 / standalone 脚本用法不变。
 
 > 说明：本仓库包含算法链接导航，以及源码工作区目录（catalog + manifests + 管理脚本），
@@ -12,6 +12,8 @@
 > 未来评测框架的接口契约见 [评测接口契约（规划）](#评测接口契约规划)。
 
 ## 最新维护
+
+- 2026-12-24：补录 [KISS-IMU 在线自监督状态估计与 LiDAR bag 仰角修正工具](robotics/README.md)，追踪 SemBridge 异构机器人共享语义地图、RAC-Nav 实时延迟评估，以及 reBot B601-DM 动力学辨识工程资料；区分已公开源码、许可未核实及作者实验。见 [研究追踪](research/README.md)。
 
 - 2026-12-23：新增 [Canvas-VLN 视觉语言导航评估实现](robotics/README.md)，追踪 Nav2 与 Alpamayo 对比基准、TerraPlan 地形适应与 GradPlanner 学习成本规划，注明作者实验条件、代码与数据可用性。见 [研究追踪](research/README.md)。
 
