@@ -1,6 +1,6 @@
 # 机器人算法导航：从感知到行动
 
-最近维护：**2026-12-24**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
+最近维护：**2026-12-28**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
 
 来源与版本依据见 [核验快照](SOURCES.md)。
 
@@ -135,6 +135,7 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
+| [BENI Parkour](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) | 基于深度图和本体状态的高层 PPO 选择行驶、低姿态穿越和跳跃技能；公开训练/评估代码和模型入口。 | [主体代码 MIT](https://raw.githubusercontent.com/Xuerui-Wang-oss/BENI_PARKOUR/03e832f2ce68d75ccad7422d09a95e52b67d19c9/LICENSE)；模型及第三方条款另核 | [固定版本](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR/tree/03e832f2ce68d75ccad7422d09a95e52b67d19c9)只验证作者的 BENI 仿真；54/80 的布局曾用于 checkpoint 选择，不是完全独立盲测。不是 M20、Go2-W 或 Nav2 控制器。 |
 | [Unitree RL Gym](https://github.com/unitreerobotics/unitree_rl_gym) | Unitree 官方强化学习训练与部署入口，适合四足/人形平台适配。 | BSD-3-Clause | 按机器人型号配置，检查 SDK/仿真版本；不是所有机型共享一个可直接上机策略。 |
 | [legged_gym + RSL-RL](https://github.com/leggedrobotics/legged_gym) | 并行仿真 + PPO 的腿式运动经典基线，适合理解 RL locomotion。 | legged_gym BSD-3-Clause；RSL-RL 另见上游 | 上游已迁向 Isaac Lab，旧仓库有限维护；[RSL-RL](https://github.com/leggedrobotics/rsl_rl) 版本需配套。 |
 | [Cyclotron / Asimov 1](https://github.com/menloresearch/cyclotron) | Asimov 1 人形步态的 Isaac Lab 训练、评估与导出实现，使用 PPO 和对抗式动作先验（AMP），可参考仿真与真机接口对齐。 | [主体 BSD-3-Clause](https://github.com/menloresearch/cyclotron/blob/main/LICENSE)；资产和依赖另核 | 上游提供固定依赖环境；人形并联踝、电机与动作接口不等同于 12+4 轮足，不能直接复用策略或训练参数。 |
@@ -148,6 +149,10 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
+| [Open Navigation Robotics Workload Benchmark](https://github.com/open-navigation/opennav_robotics_workload_benchmark) | 将 Gazebo 传感器仿真与待测板卡分离，对 Nav2、VLM、模拟驱动负载并发测量，提供日志和分析代码。 | [代码与数据 Apache-2.0](https://open-navigation.github.io/opennav_robotics_workload_benchmark/methodology/) | [固定版本](https://github.com/open-navigation/opennav_robotics_workload_benchmark/tree/432745c821e944dcddf3b606cf9dd0419f809016)；15 分钟模拟叉车，不是物理机器人或 GB10/Orin NX 测试；同后端与平台优化版本须分别比较，不能用仅超时警告统计代表全量规划延迟。 |
+| [Greenhouse Robotics Benchmark v1.2.0](https://github.com/FerCanAra/robotics_benchmark_greenhouse/tree/v1.2.0) | 温室固定先验地图的 Nav2 全局规划及控制对照，Category 3 提供 Lazy Theta*、Smac 2D、NavFn。 | [BSD-3-Clause](https://raw.githubusercontent.com/FerCanAra/robotics_benchmark_greenhouse/v1.2.0/LICENSE)；资产另核 | ROS 2 Humble + MVSim；批量测试使用模拟定位。相同输出目录可能复用旧参数的结果；A/B 需冻结参数、地图、镜像及种子，并使用独立目录。不是温室真机测评。 |
+| [Go2 MID-360 Navigation](https://github.com/max-niuniu/go2-mid360-navigation) | FAST-LIO、ICP 定位、Nav2 和桌面进程管理面板；参考建图/定位/导航模式、日志和地图保存交互。 | [主体 BSD-3-Clause](https://raw.githubusercontent.com/max-niuniu/go2-mid360-navigation/5e45b10a167b9519364279e4ff08ee8516dd571b/LICENSE)；模型与依赖另核 | [固定版本](https://github.com/max-niuniu/go2-mid360-navigation/tree/5e45b10a167b9519364279e4ff08ee8516dd571b)为 Humble/Gazebo Classic 仿真；DWB 与平滑器的 y 速度均为零，手动横移不代表自主横移。界面速度有滤波、死区与四舍五入，不用于验收。 |
+| [AGHRI 感知基准](https://github.com/LCAS/AGHRI-dataset-benchmark) / [ROS 2 数据工具](https://github.com/LCAS/AGHRI-dataset-tools) | 农业场景中人的检测、跟踪、相机与 LiDAR 融合，以及标注数据转换。 | [基准 Apache-2.0](https://raw.githubusercontent.com/LCAS/AGHRI-dataset-benchmark/4970efd334ea2cc0d4038af5d98a1555e4e833c2/LICENSE)、[工具 MIT](https://raw.githubusercontent.com/LCAS/AGHRI-dataset-tools/555e1842a1e0258fe8ddd517a2f751a6ee2c1c27/LICENSE)、[数据 CC BY 4.0](https://agri-opencore.org/software-stacks/datasets/) | 65 序列约 70 GB，先选单个遮挡片段。标准 MID-360，不是 MID-360L；[固定转换代码](https://github.com/LCAS/AGHRI-dataset-tools/blob/555e1842a1e0258fe8ddd517a2f751a6ee2c1c27/ros2bag/check_and_make_rosbag2.py)从 PCD 输出 XYZ 点云，示例 identity TF 不是实测运动；不直接用于原始 LIO 或闭环停车验证。 |
 | [lidar_bag_correction](https://github.com/MOLAorg/lidar_bag_correction) | 离线复制 ROS 1 bag、ROS 2 MCAP/SQLite3 记录，并修正指定 PointCloud2 的旋转式 LiDAR 光束仰角；统一输入，便于多种 LIO 公平比较。 | [BSD-3-Clause](https://github.com/MOLAorg/lidar_bag_correction/blob/5477b6d237aeffd925c36606fc6f442d14df25e8/LICENSE) | [上游说明](https://github.com/MOLAorg/lidar_bag_correction/blob/5477b6d237aeffd925c36606fc6f442d14df25e8/README.md)要求传感器坐标系、float32 XYZ；按 ring 修正需对应字段。先小窗口 dry-run，留原始包并独立检查时间戳/TF；非零起始窗口可能缺 /tf_static。不是 SLAM 或通用 MID-360L 标定方案。 |
 | [Isaac Lab](https://github.com/isaac-sim/IsaacLab) | 机器人强化/模仿学习的统一仿真训练框架；新腿式学习项目的重要入口。 | 主体 BSD-3-Clause；mimic 扩展 Apache-2.0；仿真器/资产另计 | 检查后端、GPU、操作系统及资产依赖；不能把训练成功当作 sim-to-real 已通过。 |
 | [MuJoCo Playground](https://github.com/google-deepmind/mujoco_playground) | 基于 MuJoCo 的机器人学习环境及仿真/真实示例。 | Apache-2.0（外部资产另计） | 按官方示例准备加速与模型依赖；任务和真机适配覆盖不是普适保证。 |
@@ -212,3 +217,5 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 2026-12-23：新增 Canvas-VLN 公开评估代码入口，共 **58 个入口**（含 7 个配套仿真、训练或测试工具）。未新增 workspace manifest。
 
 2026-12-24：补录 KISS-IMU 在线版与 lidar_bag_correction 离线数据校正工具，共 **60 个入口**（含 8 个配套仿真、训练或测试工具）。其余论文及机械臂工程资料只见[研究索引](../research/README.md)，不新增 workspace manifest。
+
+2026-12-28：补更 BENI Parkour 与 4 项配套仿真、数据处理、验证工具，共 **65 个入口**（含 12 个配套仿真、训练或测试工具）。另见[研究索引](../research/README.md)的近几日论文与数据集跟踪；未新增工作区安装清单。

@@ -2,7 +2,7 @@
 
 常用算法与跨领域选型先看 [机器人算法导航](../robotics/README.md)。本页保留具体论文与待发布代码的追踪记录。
 
-最新检索日期：2026-12-24；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
+最新检索日期：2026-12-28；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
 首次补录包含近期论文和较早但目录尚未收录的算法，不等于全部在本日发布。
 
 ## 稠密视觉 SLAM / 3D 基础模型（核验 2026-11-17）
@@ -311,6 +311,25 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 
 本轮仅核验链接、源码目录与作者说明；不复制源码、不训练、不操作或评测真机。MOLA 工具是数据处理配套，不是新增 SLAM 算法；KISS-IMU 当前主分支与论文版要分开评估。
 
+## 多机器人 SLAM、轮足控制、世界动作模型与验证基准（核验 2026-12-28）
+
+本轮补更 12 月 24 日之后漏掉的维护。下列既有 12 月 25 日 arXiv 新列表文章，也有此前发表但未收录的可复用资料；数据集及工程基准不是独立算法。
+
+| 工作 / 作者 | 论文日期 / 状态 | 核心思路与适用方向 | 官方代码、许可与验证边界 |
+|---|---|---|---|
+| [NeuROAM: A Dataset for Large-Scale, Heterogeneous, Multi-Robot SLAM with Real Communication Measurements](https://arxiv.org/abs/2612.40204)，Aniket Gupta 等 | 2026-12-24 v1，12-25 列出；arXiv 预印本 | 五种机器人同步采集，67 序列、12.7 km、14 层、28 次电梯；8 种单机 SLAM 与 2 种协作 SLAM 对照，检验跨楼层误回环、通信退化。 | [作者项目页](https://neufieldrobotics.github.io/NeuROAM/)、[数据 CC BY 4.0](https://huggingface.co/datasets/NEUFR/NeuROAM)、[采集驱动/文档](https://github.com/neufieldrobotics/NeuROAM)。并非新 SLAM 算法。全量 1.74 TB；先下载不含 MCAP 的索引、标定与参考轨迹（作者示例 P2 约 8 MB），核查真值建图来源和共同时钟；传感器 header 与 MCAP 接收时间不同，无 header 的无线电报告用 MCAP 时间。无线电记录缺失不是已确认断连，Ouster IMU 真值坐标系不是 MID-360L/外部 IMU。 |
+| [LiZARD](https://arxiv.org/abs/2612.39901)，Matthew McDermott | 2026-12-23 v1，12-25 列出；arXiv 预印本 | 以非雕刻无符号距离先验与局部概率场表示薄表面、植被及回波缺失；子图可随回环位姿更新，适合结构化与非结构化场景隐式重建比较。 | 作者[代码链接](https://github.com/mcdermatt/LiZARD)本轮无法公开读取，许可未核实。论文报告 5 个真实场景重建结果，相比所选多模态基线地图小 4.4–13.7 倍、训练快 11.8–47.0 倍；不是完整定位、实时 Nav2 或 M20 实测。仅论文追踪。 |
+| [SwiftRTC](https://arxiv.org/abs/2612.39884)，Jiaming Tan 等 | 2026-12-23 v1，12-25 列出；arXiv 预印本 | 加速世界动作模型推理时的实时分块控制，通过冻结与动作无关的上下文及跨步骤重叠，避免重新训练。 | [作者正文](https://arxiv.org/html/2612.39884v1)在 RTX PRO 6000 与 H800 的四种模型报告相对 CUDA Graph 优化 RTC 1.71–2.40 倍加速；AgileX PiPER 双臂 30 Hz 传送带抓取 86.7%，相同 checkpoint 普通异步 53.3%、推理时 RTC 13.3%。这是作者硬件及任务结果，不代表 B601-DM 或边缘 GPU；完整公开代码/许可未核实，仅论文追踪。 |
+| [BENI Parkour](https://arxiv.org/abs/2612.19655)，Xuerui Wang、Bingyixuan Dong | 2026-12-12 v1；补录 | 用深度与本体状态驱动轮足机器人高层技能选择，低层跳跃与爬行策略冻结。 | [公开源码/策略](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR)，[版本说明](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR/blob/03e832f2ce68d75ccad7422d09a95e52b67d19c9/README.md)。代码 MIT，权重/依赖另核。54/80 为 16 条道路各 5 集，布局未训练但参与 checkpoint 选择；需另留未参与选模的验收集。作者仿真，不是实体轮足过障或横移验证。 |
+| [Navigate By Abstraction](https://arxiv.org/abs/2612.19473)，Yuanjie Lu 等 | 2026-12-11 v1；补录 | 根据地形及步态预测全身位姿和关节，再选择高风险连杆进行碰撞检查；适合窄通道粗糙地形研究。 | [论文 Table II](https://arxiv.org/html/2612.19473v1#S5.T2)在两种 Go2 策略上共 7/8 初步真机到达，两个基线各 0/4；55% 碰撞率降幅是仿真，21% 是实机开环位置预测改善。作者网站代码按钮未开放，未核实实现/许可；非 M20 或通用安全验证。 |
+| [SJTU 轮足 SLAM 数据](https://zhanghan-tc.github.io/legged_wheel_dataset/) / [地形建模 LIO 论文](https://doi.org/10.1109/JSEN.2026.3760793)，Shen 等 | 2026-12-14 实验室发布论文消息；配套数据补录 | 8 个阶梯、人工坡地及其他场景序列，含明确命名的 DeepRobotics Lynx M20 Half-Stair Stress Test。 | 数据页 CC BY 4.0；M20 半阶梯为不同前向 LiDAR 配置、无 RTK 真值，只适合定性地图/跟踪连续性，不能报告 ATE/RPE。其他平台的 LiDAR 坐标轴文字描述可能产生反射，须核验外参及左右地标。完整代码与许可未核实；未下载 bag。 |
+| [Open Navigation Robotics Workload Benchmark](https://open-navigation.github.io/opennav_robotics_workload_benchmark/methodology/) | 2026 年公开基准，非当日新发布 | 单独主机 Gazebo，板卡执行 Nav2、VLM 和模型化驱动负载；15 分钟记录。 | [Apache-2.0 代码及数据](https://github.com/open-navigation/opennav_robotics_workload_benchmark)。警告日志只覆盖超过阈值的事件，若比较规划延迟须记录全部动作请求及结果；分开同运行时与厂商优化路径，不将模拟叉车等同真机或 PPO 吞吐。 |
+| [Greenhouse Robotics Benchmark](https://arxiv.org/abs/2602.15162)，University of Almería | 2026 年论文及 v1.2.0 工程基准补录 | Category 3 固定先验地图比较全局规划；Category 2 直接发送参考路径，只能比较控制跟踪。 | [源码 BSD-3-Clause](https://github.com/FerCanAra/robotics_benchmark_greenhouse/tree/v1.2.0)，批量使用模拟定位。复用结果路径时需核验参数/地图/镜像及 run 质量，避免旧结果掩盖新测试；需另算平滑后的扫掠足迹与通行间隙。 |
+| [AGHRI](https://doi.org/10.24385/lincoln.32982638)，University of Lincoln | 2024 采集、公开数据及工具补录 | 标准 MID-360、ZED 与鱼眼记录农业人员遮挡，支持 2D/3D 感知比较。 | [公开基准 Apache-2.0](https://github.com/LCAS/AGHRI-dataset-benchmark)、[转换工具 MIT](https://github.com/LCAS/AGHRI-dataset-tools)、[数据 CC BY 4.0](https://agri-opencore.org/software-stacks/datasets/)。原生记录与 XYZ 视图不可混同；先选单片段，标注独立于推理输入；不是闭环停车能力验证。 |
+| [Go2 MID-360 Navigation](https://github.com/max-niuniu/go2-mid360-navigation)，Tianwei Niu | 2026-10 初始公开版本，工程参考补录 | 桌面操作面板、独立 RViz 与建图/定位/导航任务管理。 | [BSD-3-Clause](https://raw.githubusercontent.com/max-niuniu/go2-mid360-navigation/5e45b10a167b9519364279e4ff08ee8516dd571b/LICENSE)；DWB 和平滑器限制 y=0，UI 低速死区可能掩盖真实速度；分离任务取消、最终指令与独立运动反馈。Humble/Gazebo Classic 仿真，未运行。 |
+
+本轮仅核验公开来源及源码/许可入口；未复制、下载数据、训练或运行上游实现，未测试 M20、B601-DM 或其他真机。
+
 ## 更新记录
 
 - 2026-11-17：首次建立研究索引；记录 2 篇 2026 年 11 月论文的待发布代码状态，
@@ -372,3 +391,5 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 - 2026-12-23：收录 Canvas-VLN 公开评估代码，追踪 Nav2/Alpamayo 归档仿真基准、TerraPlan 与 GradPlanner；未运行上游实现。
 
 - 2026-12-24：补录 KISS-IMU 在线版和 LiDAR 仰角数据修正工具；追踪 SemBridge、RAC-Nav 与 B601-DM 动力学辨识工程资料，区分训练成本、模拟评估、实机演示及许可状态。
+
+- 2026-12-28：补录 BENI Parkour，4 项配套基准或工具，以及 NeuROAM、LiZARD、SwiftRTC、Navigate By Abstraction、SJTU 轮足数据等研究资料；区分代码、数据、论文、仿真和真实采集证据。
