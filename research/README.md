@@ -2,7 +2,7 @@
 
 常用算法与跨领域选型先看 [机器人算法导航](../robotics/README.md)。本页保留具体论文与待发布代码的追踪记录。
 
-最新检索日期：2026-12-28；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
+最新检索日期：2026-12-29；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
 首次补录包含近期论文和较早但目录尚未收录的算法，不等于全部在本日发布。
 
 ## 稠密视觉 SLAM / 3D 基础模型（核验 2026-11-17）
@@ -330,6 +330,18 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 
 本轮仅核验公开来源及源码/许可入口；未复制、下载数据、训练或运行上游实现，未测试 M20、B601-DM 或其他真机。
 
+## 农业定位、跨会话语义建图与世界动作模型（核验 2026-12-29）
+
+| 工作 / 作者 | 论文 / 版本日期 | 核心思路 | 官方代码、许可与验证边界 |
+|---|---|---|---|
+| [VineSLAM](https://github.com/INESCTEC/vineslam)，INESC TEC，原论文 [Aguiar 等](https://doi.org/10.1016/j.robot.2021.103725) | 原论文 2021；上游版本记录 v3.0.0 2026-12-11，本轮补录 | 重复作物行中用粒子滤波保持多假设，扫描与关键帧地图配准，SLAM 模式可用 GTSAM 做回环和全局校正。 | [GPL-3.0-or-later](https://github.com/INESCTEC/vineslam/blob/master/LICENSE)，ROS 2 Humble。作者 CitrusFarm VLP-16/轮里程计/IMU 序列 05 的 865m 路径位置 ATE RMSE 0.26m；GNSS 未作输入，RTK 为独立参考，属于作者离线公开数据结果。v2 地图虽能加载，但不能获得完整 v3 scan-to-map 校正。状态 OK/WARN/ERROR 是导航辅助信号，不代替独立定位真值和停车验证。 |
+| [Seasoned Place](https://arxiv.org/abs/2612.41439)，Jonguk Cheon、Jeonghwa Heo 等 | 2026-12-24 v1，arXiv 预印本 | 两个真实房间 180 个按时间排序会话、362 个物体，提供 RGB-D、LiDAR、IMU 及跨会话身份、位姿和事件。Preseasoned-SLAM 处理单会话建图和跨会话匹配两个基本任务。 | [论文项目页](https://seasoned-place.github.io/)、[SLAM 代码 MIT](https://github.com/tentothepowerof3/preseasoned_slam)、[评估代码 MIT](https://github.com/JeonghwaHeo/seasoned-place)、[数据 CC BY-NC-SA 4.0](https://huggingface.co/datasets/Y-Jang/seasoned-place)。整包 854 GB，排除评估不用的 SEMI 部分仍约 443 GB；先挑一对会话。作者 LLM 在时间/事件失配条件下用事件信息把变化物体的容器预测准确率从 39.5% 提升至 79.9%，不代表 SLAM 定位精度或导航成功率。公开 SLAM 依赖模型许可独立，作者 12–18 GB 显存，不保证 5070 12GB 适配。 |
+| [WAM Beats VLA on Most Tasks in a Controlled Comparison](https://arxiv.org/abs/2612.41454)，Ying Wu 等 | 2026-12-24 v1，arXiv 预印本 | 比较 Wan2.2-TI2V-5B（含冻结文本编码器）与 Qwen3-VL-8B；独立训练相同结构的动作专家，对齐示范与训练日程。 | [MIT 代码](https://github.com/iPPLab/WAM-vs-VLA)，[仿真 checkpoint](https://huggingface.co/ipplab/WAM-vs-VLA)。114 个模拟任务中 W-WAM 胜 62、平 20、负 32；去除未来视频监督后六组设置均落后于 Q-VLA。Franka 干扰组各 120 次，成功率 40% 对 26.67%，是作者特定真机任务，非全部 VLA/WAM 的普适排名；实体策略/示范未发布。 |
+| [Motion World Models for Robot Control](https://arxiv.org/abs/2612.41448)，Xiang Li 等 | 2026-12-24 v1，arXiv 预印本 | 从当前 RGB 条件学习未来 RGB、密集运动、相对深度，动作专家直接读取视频模型特征而非在控制时解码视频。 | [项目页](https://lostxine.github.io/MWMs/)、[MIT 代码](https://github.com/LostXine/MWMs)、[CALVIN 权重 MIT](https://huggingface.co/variante/MWMs-CALVIN)。CALVIN ABC→D 的 1000 条五任务链，作者最佳 MWMs-Plus 平均完成 4.74 个任务，最终 checkpoint 跨种子为 4.69±0.06。发布 checkpoint 需旧版 VAE 归一化顺序；缓存与实时文本两种显存/时延计量须分开。作者 A1X/xArm7 演示非发布的 CALVIN 权重或 B601 适配。 |
+| [PLATO: A Unified World-State Representation for VLA Perception and Prediction](https://arxiv.org/abs/2612.34276)，Yuyin Yang 等 | 2026-12-21 v1，arXiv 预印本 | 多视角状态 token 用几何、语义和双向动力学监督训练；当前状态作条件、未来离散状态作预测目标，动作分支不能直接读取真实未来。 | [项目页](https://yuyinyang3y.github.io/PLATO/)、[Apache-2.0 代码](https://github.com/yuyinyang3y/PLATO)、[权重入口](https://huggingface.co/yuyinyang3y/PLATO)。作者公开版 Wall-OSS LIBERO-Plus 从 81.25% 提至 88.82%，加连续当前上下文到 89.88%；论文 RoboTwin 的运行 seed 不同于发布权重。离散当前状态的插花实验不在公开版，真机策略和训练数据未发布；不可用未来观测做动作输入。 |
+
+以上均核验公开论文、官方仓库与声明的许可和发布范围，未下载模型/数据、运行算法或测试真实机器人；不新增 manifest。
+
 ## 更新记录
 
 - 2026-11-17：首次建立研究索引；记录 2 篇 2026 年 11 月论文的待发布代码状态，
@@ -393,3 +405,5 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 - 2026-12-24：补录 KISS-IMU 在线版和 LiDAR 仰角数据修正工具；追踪 SemBridge、RAC-Nav 与 B601-DM 动力学辨识工程资料，区分训练成本、模拟评估、实机演示及许可状态。
 
 - 2026-12-28：补录 BENI Parkour，4 项配套基准或工具，以及 NeuROAM、LiZARD、SwiftRTC、Navigate By Abstraction、SJTU 轮足数据等研究资料；区分代码、数据、论文、仿真和真实采集证据。
+
+- 2026-12-29：新增 VineSLAM v3、Preseasoned-SLAM、WAM-vs-VLA、MWMs 与 PLATO 公开实现的链接，记录农业公开数据误差、跨会话评估与世界动作模型对照的证据边界。

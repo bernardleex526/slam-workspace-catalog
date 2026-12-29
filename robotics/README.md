@@ -1,6 +1,6 @@
 # 机器人算法导航：从感知到行动
 
-最近维护：**2026-12-28**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
+最近维护：**2026-12-29**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
 
 来源与版本依据见 [核验快照](SOURCES.md)。
 
@@ -42,6 +42,8 @@
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
+| [VineSLAM v3](https://github.com/INESCTEC/vineslam) | 农业重复行场景的粒子滤波、6DoF 扫描到地图校正和可选位姿图；支持建图后长期定位及 2D 栅格输出。 | [GPL-3.0-or-later](https://github.com/INESCTEC/vineslam/blob/master/LICENSE)；商业许可另询上游 | 主支持 Humble，需 3D LiDAR 与轮里程计，IMU/GNSS 可选；GTSAM 用于回环。v2 地图不能直接获得 v3 完整配准，宜重新建图。优先选公开 CitrusFarm 小序列，不假定 MID-360L 或温室重复行实测效果。 |
+| [Preseasoned-SLAM](https://github.com/tentothepowerof3/preseasoned_slam) | RGB-D 单会话语义 SLAM 与跨会话实例关联，输出物体身份、位姿及新增/移除/移动变化；适合长期语义地图。 | [主体 MIT](https://github.com/tentothepowerof3/preseasoned_slam/blob/main/LICENSE)；YOLOE/Ultralytics AGPL-3.0、DINOv3 等另核 | Ubuntu 22.04/Python 3.11/CUDA，作者报告 SLAM 使用 12–18 GB 显存；跨会话匹配约 5 GB。配套 [Seasoned Place](https://huggingface.co/datasets/Y-Jang/seasoned-place) 数据 CC BY-NC-SA 4.0、854 GB，不同于商用许可；先选一对会话，不是自主导航控制器。 |
 | [FAST-LIO2](https://github.com/hku-mars/FAST_LIO) | LiDAR + IMU；迭代滤波式 LIO，适合作为实时里程计/建图基线。 | GPL-2.0 | 已有工作区；不能把里程计误当作带全局回环的完整 SLAM，检查雷达点时间和 IMU。 |
 | [SANA-map](https://github.com/Travimadox/SANA-map) | 文本提示指定作物类别，把 RGB-D 与外部位姿融合成米制多通道俯视语义图；适合温室作物行与障碍层研究。 | [代码 MIT](https://github.com/Travimadox/SANA-map/blob/main/LICENSE)；依赖另核 | 示例需 CUDA 和 ZED SDK，可用 ZED 2i 或录制的 SVO。公开实现不含论文导航策略或评估代码；位姿漂移会扭曲地图。[当前代码](https://github.com/Travimadox/SANA-map/blob/main/sana_map/run.py#L819-L878)按邻帧平移小于 1 cm 复用掩膜，不检查偏航或掩膜年龄；慢移和原地转向先做新鲜掩膜对照。不替代 SLAM 或局部避障。 |
 | [MapClosures](https://github.com/PRBonn/MapClosures) | 对齐地面后的 LiDAR 点云密度图回环；提供 C++ API 与 Python 会话内/跨会话工具，适合作为 Scan Context 一类方法的离线对照。 | [MIT](https://github.com/PRBonn/MapClosures/blob/main/LICENSE) | 接入时需明确局部子图、里程计和位姿图约束接口；重复走廊需测误回环，不是完整 LIO。 |
@@ -105,6 +107,7 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
+| [PLATO](https://github.com/yuyinyang3y/PLATO) | 用 128 个多视角状态 token 为 VLA 提供当前几何语义上下文或未来状态监督；后者仅训练使用。 | [代码 Apache-2.0](https://github.com/yuyinyang3y/PLATO/blob/main/LICENSE)；[权重入口](https://huggingface.co/yuyinyang3y/PLATO)及各模型条款另核 | Python 3.10/3.11、CUDA、VGGT-Omega；优先用单张图像检查 tokenizer，再比较动作维度与归一化。公开版 π₀.₅ 采用连续上下文及离散未来监督，未覆盖论文离散上下文插花实验；未发布真机策略和原训练数据。 |
 | [OpenVLA](https://github.com/openvla/openvla) | 7B 视觉语言动作模型；操作任务微调与跨平台动作适配的代表基线。 | 代码 MIT；模型/底座另核 | 官方微调和评估流程；仍需目标机器人数据及动作规范。 |
 | [openpi（π₀ / π₀-FAST / π₀.₅）](https://github.com/Physical-Intelligence/openpi) | 官方通用操作策略库，涵盖 flow-matching 与自回归动作路线。 | 代码 Apache-2.0；Gemma/权重另核 | 提供 checkpoint 和微调示例；π₀.₅ 当前为 flow-matching head，不保证跨硬件零样本成功。 |
 | [Isaac GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T) | 当前官方通用机器人 VLA 入口，含人形/操作任务适配和微调流程。 | 代码 Apache-2.0；权重 NVIDIA Open Model License | N1.7 为本次主分支版本；Cosmos-Reason2-2B 等底座有访问与许可要求。 |
@@ -124,6 +127,8 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
+| [WAM-vs-VLA](https://github.com/iPPLab/WAM-vs-VLA) | 同示范数据、训练日程与动作专家结构下比较 W-WAM 和 Q-VLA；标准 W-WAM 只在训练时预测未来视频。 | [原创代码 MIT](https://github.com/iPPLab/WAM-vs-VLA/blob/main/LICENSE)；[模型卡](https://huggingface.co/ipplab/WAM-vs-VLA)及底座/数据另核 | JAX/Flax NNX，公开十个仿真策略入口，未发布实体机器人 checkpoint 或示范。先用 CPU 配置检查，再固定模拟器、初始状态和执行协议单回合；不代表全部 WAM 优于全部 VLA。 |
+| [Motion World Models (MWMs)](https://github.com/LostXine/MWMs) | 将 RGB、像素运动和相对深度的未来监督融合进视频模型，以内部特征直接预测动作块。 | [主体 MIT](https://github.com/LostXine/MWMs/blob/main/LICENSE)，适配代码 Apache-2.0；[CALVIN 权重](https://huggingface.co/variante/MWMs-CALVIN) MIT，Wan 底座另计 | CUDA PyTorch；官方 CALVIN checkpoint 评估需 `--legacy_calvin_normalization`。作者 RTX 5090 缓存文本为 10.85 GiB 峰值，实时编码为 21.43 GiB，不保证 12GB 卡可跑完整闭环；发布实现为 CALVIN，非 B601 真机控制。 |
 | [DreamerV3](https://github.com/danijar/dreamerv3) | 学习潜在动力学并在想象轨迹中优化策略；世界模型强化学习基线。 | MIT | 官方训练实现与配置；不是现成通用机器狗策略，训练与评估任务须自行定义。 |
 | [V-JEPA 2 / 2-AC / 2.1](https://github.com/facebookresearch/vjepa2) | 视频预测表征；2-AC 是动作条件潜在模型，用于研究操作规划。 | 主体 MIT；部分文件 Apache-2.0 | 按模型卡选择；普通视频编码器、2-AC 与 2.1 的功能不同，不能混写成一个控制器。 |
 | [NVIDIA Cosmos 3](https://github.com/NVIDIA/cosmos) | 面向物理 AI 的世界基础模型平台，提供预测、生成与推理工作流。 | 当前代码/模型 OpenMDW-1.1 | 这是当前主入口，不沿用旧 Predict2 许可；第三方安全过滤器/模型条款另核。 |
@@ -219,3 +224,5 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 2026-12-24：补录 KISS-IMU 在线版与 lidar_bag_correction 离线数据校正工具，共 **60 个入口**（含 8 个配套仿真、训练或测试工具）。其余论文及机械臂工程资料只见[研究索引](../research/README.md)，不新增 workspace manifest。
 
 2026-12-28：补更 BENI Parkour 与 4 项配套仿真、数据处理、验证工具，共 **65 个入口**（含 12 个配套仿真、训练或测试工具）。另见[研究索引](../research/README.md)的近几日论文与数据集跟踪；未新增工作区安装清单。
+
+2026-12-29：新增 VineSLAM v3、Preseasoned-SLAM、WAM-vs-VLA、MWMs 与 PLATO，共 **70 个入口**（含 12 个配套仿真、训练或测试工具）。均为链接收录，出处与硬件边界见[研究索引](../research/README.md)。
