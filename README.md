@@ -3,7 +3,7 @@
 机器人算法选型与研究导航，覆盖 **VLN、世界模型、建图、导航、定位、VLA 与运动控制**。
 同时保留按需获取、隔离编译的 SLAM **workspace catalog**，不复制第三方源码。
 
-👉 **先看 [机器人算法分类导航](robotics/README.md)**：70 个选型入口，说明用途、许可、接入前提与限制。
+👉 **先看 [机器人算法分类导航](robotics/README.md)**：73 个选型入口，说明用途、许可、接入前提与限制。
 新领域默认以链接和说明收录，不要求下载完整仓库。原 ROS 1 / ROS 2 / standalone 脚本用法不变。
 
 > 说明：本仓库包含算法链接导航，以及源码工作区目录（catalog + manifests + 管理脚本），
@@ -12,6 +12,8 @@
 > 未来评测框架的接口契约见 [评测接口契约（规划）](#评测接口契约规划)。
 
 ## 最新维护
+
+- 2026-12-30：补录 [ApexNav ROS 2 Jazzy、ORA、OmniRUA](robotics/README.md) 的源码入口，增加 M20 Pro 同型平台 SmartPNT-WLR、重力锚定高程修正、CRISP-SLAM、SLALOM 和 MimicDuo 的研究追踪。注意区分模拟与真机、公开代码与受限许可。见 [研究追踪](research/README.md)。
 
 - 2026-12-29：新增 [VineSLAM v3、Preseasoned-SLAM、WAM-vs-VLA、MWMs 与 PLATO](robotics/README.md) 的官方代码入口；分别注明农业重复行定位、跨会话语义地图、世界动作模型对照与 VLA 视觉状态监督的许可、权重范围和硬件要求。见 [研究追踪](research/README.md)。
 

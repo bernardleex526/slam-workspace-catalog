@@ -2,7 +2,7 @@
 
 常用算法与跨领域选型先看 [机器人算法导航](../robotics/README.md)。本页保留具体论文与待发布代码的追踪记录。
 
-最新检索日期：2026-12-29；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
+最新检索日期：2026-12-30；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
 首次补录包含近期论文和较早但目录尚未收录的算法，不等于全部在本日发布。
 
 ## 稠密视觉 SLAM / 3D 基础模型（核验 2026-11-17）
@@ -342,6 +342,21 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 
 以上均核验公开论文、官方仓库与声明的许可和发布范围，未下载模型/数据、运行算法或测试真实机器人；不新增 manifest。
 
+## 轮足数据、定位建图与交互式机器人代理（核验 2026-12-30）
+
+| 工作 / 作者 | 论文 / 版本日期 | 核心思路 | 官方代码、许可与验证边界 |
+|---|---|---|---|
+| [SmartPNT-WLR / WLR-LIVO](https://arxiv.org/abs/2612.33859)，Yanlai Yan 等 | 2026-12-21 v1，arXiv 预印本 | DEEP Robotics LYNX M20 Pro、标准 MID-360、双鱼眼、12 腿关节与 4 轮反馈；17 条路线共 12.54 km。利用接触轮速和腿运动学约束 LIVO，并处理落地冲击。 | [作者项目仓库](https://github.com/yanyanlai/WLR-LIVO/tree/b9ea0e876fd040715a38b7a3fd343de898d12616)是静态数据站，不是算法实现；共享网盘文件、许可与下载清单未核实。对齐 ROS 1 数据共 246.70 GB，超 100–200 GB 预算。200 Hz POSMind 室内参考使用独立 RS30 测绘图及扫描匹配/惯性平滑，不是直接真值。作者 17 路线平均对齐 RMSE 降 71.5%，11 条改善；Building 01 图像断档 11.655 s，IMU 传播不等于新鲜融合建图。先核一条楼梯路线、点云绝对纳秒字段、IMU g/m/s²、JointsData 和时钟，分离有效观测时间与结果可用时间。非 MID-360L 或 Orbbec 实测。仅论文/数据追踪。 |
+| [Gravity-Anchored Tilt Correction](https://arxiv.org/abs/2612.44508)，Lingtong Zhong 等 | 2026-12-28 v1，arXiv 预印本 | 将输出轨迹的重力锚定与前置 LEVEL 仰角修正分开，利用 IMU 与里程计速度的同时间窗及在线偏差估计抑制高程漂移。 | [论文](https://arxiv.org/html/2612.44508v1)作者 37 路段 161 km 的 FAST-LIO2 累积高程误差均值 81.4→1.36 m，全轨迹对齐后 11.1→0.56 m；内部地图仍倾斜，需用修正轨迹重建。Livox IMU 组启用陀螺仪反而 2.76→5.21 m；不直接迁移到足式/短程场景或 MID-360L，未核实公开实现/许可。 |
+| [CRISP-SLAM](https://arxiv.org/abs/2612.44390)，Guoqing Chen 等 | 2026-12-28 v1，arXiv 预印本 | 单目前馈几何先验、多视图旋转共识及因子图联合尺度、内参与旋转偏差；只在回环提供充分信息时更新内参。 | [正文](https://arxiv.org/html/2612.44390v1)作者 KITTI/KITTI-360 回环后平均 RMSE 2.17/8.62 m，无回环为 5.48/17.90 m；实时在线含回环 4.51/15.23 m，不能混用。RTX 4090 27.2 FPS、峰值 6.1 GB，未核实公开代码及许可，非室内/轮足验证。 |
+| [SLALOM](https://arxiv.org/abs/2612.42257)，Tom Fischer 等 | 2026-12-25 v1，arXiv 预印本 | RGB 短窗口预测相机位姿、三维物体框和语义特征，以跨窗口物体关联联合优化轨迹与持久地图。 | [项目页](https://fischer-tom.github.io/projects/slalom/)作者 ScanNetV2 100 个测试场景 Sim(3) ATE 10.2 cm、保尺度 SE(3) ATE 16.9 cm；H100 16 FPS。CA-1M 物体 AP15/AP25 20.7/14.2，MapDet3D 使用真值位姿；不是闭环定位导航，代码与许可未核实。 |
+| [MimicDuo](https://arxiv.org/abs/2612.45358)，Yufei Jia 等 | 2026-12-28 v1，arXiv 预印本 | 固定 G1 拓扑的可微物理 MotrixGrad，长时域前向筛选失稳状态，短窗口梯度训练策略，不依赖学习世界模型。 | [公开仓库](https://github.com/mimicduo/MimicDuo)使用自定义 [MITNC-1.0](https://raw.githubusercontent.com/mimicduo/MimicDuo/main/LICENSE)，限制特定主体使用，不是标准 MIT/无区别开源许可；引擎含预编译 wheel、数据条款另核，仅研究追踪。作者单 RTX 5090 峰值训练显存 19.1 GiB，约 15.3 min 后三种子在 129,514 个训练库动作的独立模拟评估零标准失败；不是整个未见动作库、真机全量动作或 M20 5070 12GB 结果。 |
+| [ApexNav](https://arxiv.org/abs/2504.14478)，Mingjie Zhang 等 | RA-L 2025，ICRA 2026；ROS 2 Jazzy 新分支 2026-12-21 | 目标语义融合及自适应探索，按类别 ObjectNav。 | [Jazzy 固定说明](https://raw.githubusercontent.com/Robotics-STAR-Lab/ApexNav/ca557e100cd85b6602a0a1c48eb0c35c390ae825/README.md)、[Lite 固定说明](https://raw.githubusercontent.com/Robotics-STAR-Lab/ApexNav/1c7e14a65c4d3d731c587b38e039fb92838ba531/README.md)、GPL-3.0。PlanStep 重复请求与缓存、episode/step/传感器时间戳校验适合研究导航回放；默认 28 示例，完整 HM3Dv2 需额外数据授权，真值语义模式不作为实际模型成绩。 |
+| [ORA](https://arxiv.org/abs/2612.45193)，Yuanbo Yang 等 | 2026-12-28 v1，arXiv 预印本；v0.1 早期发布补录 | 可编程动作抽象和校准 3D 观测的零样本模型工具循环。 | [Apache-2.0 实现](https://github.com/fast-rua/ORA)，作者 DeepSeek-V4.1-Flash 仿真 LIBERO-Pro 87.5%（800）、RoboTwin 79.6%（235）、RoboDojo 39.9%（198）按决策预算；RoboDojo 在模拟步数限制内仅 10.6%。不同预算不混排。双臂作者演示不是 B601 适配。 |
+| [OmniRUA](https://arxiv.org/abs/2612.45239)，Yixiang Zhu 等 | 2026-12-28 v1，arXiv 预印本 | 双语音频桥加早退视觉监听和异步缓存，允许任务中断再规划。 | [Apache-2.0 实现](https://github.com/boss-server-ops/OmniRUA)、[9B 模型卡](https://huggingface.co/heart666888/OmniRUA-9B)。作者 9B RTX 5090 在六个实体桌面任务报告 167/180 成功、发出停臂命令 57–85 ms；只能算作者指令延迟，机械停止需独立测量，不是物理急停保证。9B BF16 约 21.7 GB，未验证 12 GB 卡。 |
+
+本轮为链接和来源核验；无上游下载、训练、运行及真机测试。
+
 ## 更新记录
 
 - 2026-11-17：首次建立研究索引；记录 2 篇 2026 年 11 月论文的待发布代码状态，
@@ -407,3 +422,5 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 - 2026-12-28：补录 BENI Parkour，4 项配套基准或工具，以及 NeuROAM、LiZARD、SwiftRTC、Navigate By Abstraction、SJTU 轮足数据等研究资料；区分代码、数据、论文、仿真和真实采集证据。
 
 - 2026-12-29：新增 VineSLAM v3、Preseasoned-SLAM、WAM-vs-VLA、MWMs 与 PLATO 公开实现的链接，记录农业公开数据误差、跨会话评估与世界动作模型对照的证据边界。
+
+- 2026-12-30：补录 ApexNav Jazzy、ORA、OmniRUA 源码；追踪 SmartPNT-WLR、Gravity-Anchored Tilt Correction、CRISP-SLAM、SLALOM、MimicDuo，区分公开实现和研究数据、受限许可及在线证据。

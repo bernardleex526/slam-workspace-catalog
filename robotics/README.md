@@ -1,6 +1,6 @@
 # 机器人算法导航：从感知到行动
 
-最近维护：**2026-12-29**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
+最近维护：**2026-12-30**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
 
 来源与版本依据见 [核验快照](SOURCES.md)。
 
@@ -79,6 +79,7 @@
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
+| [ApexNav（ROS 2 Jazzy）](https://github.com/Robotics-STAR-Lab/ApexNav/tree/ros2-jazzy-latest) | 零样本按物体类别寻目标，语义融合与自适应探索边界；逐观察调用 PlanStep，检查 episode、步数和时间戳，重复相同请求返回缓存动作。 | [GPL-3.0](https://raw.githubusercontent.com/Robotics-STAR-Lab/ApexNav/ros2-jazzy-latest/LICENSE)；模型和数据另核 | 官方 12-21 新分支，[Lite](https://github.com/Robotics-STAR-Lab/ApexNav/tree/ros2-jazzy-lite) 使用 YOLOE、MobileCLIP/CLIP。Ubuntu 24.04 x86-64、Docker、NVIDIA GPU；28 个公开示例回合不等于完整 HM3Dv2，真值掩膜诊断与实际模型推理分开；非 Nav2 插件或多步语言指令。 |
 | [Reeds–Shepp Marching](https://github.com/IbrahimSquared/reeds-shepp-marching) | 在二维占据栅格上为可前进、倒车且受最小转弯半径约束的底盘生成路径；C++20，规划方向不量化。 | [主体 Apache-2.0](https://github.com/IbrahimSquared/reeds-shepp-marching/blob/main/LICENSE)；第三方依赖另核 | 非 Nav2 即插即用插件；仅检查中心轨迹与栅格相交，不自动膨胀地图，也不验证车体轮廓。适合和 Smac Hybrid 做离线对照，不支持横移。 |
 | [Nav2（Smac / MPPI / RPP）](https://github.com/ros-navigation/navigation2) | ROS 2 导航系统，整合全局规划、控制器、行为树和恢复；工程选型入口。 | 多许可，按包核验 | Smac、MPPI、Regulated Pure Pursuit 是不同插件路线；需要地图/定位、costmap、TF 和底盘接口。 |
 | [MoveIt 2](https://github.com/moveit/moveit2) | 机械臂运动规划、运动学与碰撞检测框架；连接规划器和控制器。 | BSD-3-Clause（依赖另计） | 选择对应 ROS 发行版分支；需要 URDF/SRDF、关节约束和控制器。 |
@@ -119,6 +120,8 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
+| [ORA（Open Robot-Use Agents）](https://github.com/fast-rua/ORA) | 可编程机器人使用代理，通用语言模型写短程序或调用感知、规划工具，记录可回放轨迹；不需要训练 VLA。 | [Apache-2.0](https://github.com/fast-rua/ORA/blob/main/LICENSE)；第三方通知、模型与数据另核 | 作者建议单卡 32 GB 以上，模型 API 另计费；先用合成机器人或仿真。RoboDojo 决策预算成功率 39.9% 与遵守模拟步数上限的 10.6% 不同；不是独立安全控制器。 |
+| [OmniRUA](https://github.com/boss-server-ops/OmniRUA) | 全双工语音与持续视觉监控的机器人使用代理，早退、异步 KV 补全及中断回滚；用于语言交互和重规划，不是低层 VLA 伺服。 | [Apache-2.0 代码](https://github.com/boss-server-ops/OmniRUA/blob/main/LICENSE)；[9B 权重](https://huggingface.co/heart666888/OmniRUA-9B)标 Apache-2.0，其他条款另核 | 9B BF16 作者约 21.7 GB 显存、RTX 5090；发布代码与模型需按接口适配。发出停止命令的时延不等于机械停止时间，先离线事件回放，独立保留物理急停。 |
 | [LeRobot v0.7.0](https://github.com/huggingface/lerobot/releases/tag/v0.7.0) | Hugging Face 的机器人学习工具库，不是单一算法；整合数据、策略训练、交互式 rollout 与远程推理 | [代码 Apache-2.0](https://github.com/huggingface/lerobot/blob/v0.7.0/LICENSE)；具体模型/数据另核 | [官方发布说明](https://huggingface.co/blog/lerobot/lerobot-release-v070) 发布于 2026-11-05，本轮为补录；包含数据流式训练和 world-action-model 接口，不代表所有模型或硬件已在本仓库运行 |
 
 ## 世界模型
@@ -226,3 +229,5 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 2026-12-28：补更 BENI Parkour 与 4 项配套仿真、数据处理、验证工具，共 **65 个入口**（含 12 个配套仿真、训练或测试工具）。另见[研究索引](../research/README.md)的近几日论文与数据集跟踪；未新增工作区安装清单。
 
 2026-12-29：新增 VineSLAM v3、Preseasoned-SLAM、WAM-vs-VLA、MWMs 与 PLATO，共 **70 个入口**（含 12 个配套仿真、训练或测试工具）。均为链接收录，出处与硬件边界见[研究索引](../research/README.md)。
+
+2026-12-30：新增 ApexNav Jazzy、ORA 与 OmniRUA，共 **73 个入口**（含 14 个配套仿真、训练、部署或测试工具）；另见[研究索引](../research/README.md)的 M20 Pro 数据与近期论文，未新增 manifest。
