@@ -2,7 +2,7 @@
 
 常用算法与跨领域选型先看 [机器人算法导航](../robotics/README.md)。本页保留具体论文与待发布代码的追踪记录。
 
-最新检索日期：2026-12-30；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
+最新检索日期：2026-12-31；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
 首次补录包含近期论文和较早但目录尚未收录的算法，不等于全部在本日发布。
 
 ## 稠密视觉 SLAM / 3D 基础模型（核验 2026-11-17）
@@ -357,6 +357,23 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 
 本轮为链接和来源核验；无上游下载、训练、运行及真机测试。
 
+## 地图与环境差异、语义建图、策略评分及运控（核验 2026-12-31）
+
+| 工作 / 作者 | 论文 / 版本日期 | 核心思路 | 官方代码、许可与验证边界 |
+|---|---|---|---|
+| [MapNavBench](https://arxiv.org/abs/2612.45578)，Muxin Zhou、Lechen Zhang、Dezhen Song | 2026-12-28 v1，arXiv 预印本 | 75 张逐级抽象地图、68 个环境及统一 MCP 导航工具；隔离地图表达、位姿信息、通路封闭对导航的影响。 | [MIT 源码](https://github.com/muxin-zhou/MapNavBench/tree/c5b7d04a34471be48db0561e38cf661c4acd8285)、[项目及数据入口](https://muxin-zhou.github.io/MapNavBench/)。作者 1,120 回合主要为参考载体的地图阶梯和封路探针；无位姿 M1/M5 成功率 90%/52%，每步告知位姿 M5 为 98%，不是自主定位成绩。闭门场景仍可能进入死路；区分地图过期和定位失败，不把模拟点载体当作实体轮足。 |
+| [SurfInst-GS](https://arxiv.org/abs/2612.45777)，Zhenzhong Cao 等 | 2026-12-29 v1，arXiv 预印本 | RGB-D 表面对齐高斯、12 维实例表示、异步语义关键帧与离线净化，支持多平面编辑。 | [MIT 主仓库](https://github.com/zhenzhongcao/SurfInst-GS/tree/6a2b43cac44e7ed3da77f096227426fdc84d1eb9)，[正文](https://arxiv.org/html/2612.45777v1)表 I：Replica 8 场景 G-102 mIoU 在线 0.2468、离线净化后 0.3219；作者在 RTX 5090 D 的 room0 上在线双进程峰值 15.97 GB。约 30 FPS 建图不等于每帧语义刷新；净化和编辑另耗时。第三方模型、CUDA 子模块许可另核；未本地复现。 |
+| [Selection Regret](https://arxiv.org/abs/2612.47170)，Dongda Li、Senem Velipasalar | 2026-12-29 v1，arXiv 预印本 | 以选择后悔值和不确定性审计自动评估器，区分排序一致性、选中策略及实际差距。 | [MIT 代码及派生数据](https://github.com/dongdongbh/selection-regret/tree/c237530f4021dbe6cf63d8a44da1877110c20674)（作者派生数据 CC BY 4.0）。作者 ArmnetBench 对比中相近排序系数的两种评估器选中不同策略，后者低 12.5 成功百分点；不是 PPO 或普适结论。用已有评分 CPU 重算，保留每回合结果和人工参考，重评另需视频与 GPU。 |
+| [WoRV-0](https://arxiv.org/abs/2612.47164)，Suhwan Choi 等 | 2026-12-29 v1，技术报告；12-30 推理代码发布 | 单轮文本输出记忆、推理和多关键位姿指令，执行器按计划完成或期限触发下次观测。 | [Apache-2.0 推理和 RoboMME 评估代码](https://github.com/worv-ai/WoRV-0/tree/469e6be1f089e98f646222cebb95abcc3bc0ad90)，[9B 权重](https://huggingface.co/worv-ai/WoRV-0-9B) CC BY-NC 4.0。作者 26k 仿真示范、401 H200 GPU 小时训练，RoboMME 800 回合 93.1% 成功，LIBERO-PRO 8,000 回合 71.5%；非实体 B601 或低层伺服证明。BF16 权重约 18 GB，另需上下文缓存。 |
+| [VGN](https://arxiv.org/abs/2612.43132)，Md. Al-Masrur Khan 等 | 2026-12-27 v1，arXiv 预印本 | 以视觉基础模型及经典规划器构造单目可通行性和目标条件代价伪标签，输出图像空间规划表征。 | [公开训练、ROS 1 仿真及 ROS 2 部署仓库](https://github.com/Masrur02/VGN/tree/934f368001c06fb2902db304866832bd9bdeae24)，根许可证未核实，不按开源基线收录。[论文](https://arxiv.org/html/2612.43132v1)作者 Go2 端侧 RGB 到局部路径平均 716.3 ms（1.40 Hz），未显式建模深度、车体轮廓及足端相互作用；不是碰撞安全保证。 |
+| [Narua-0](https://arxiv.org/abs/2612.42510)，Xiao Liu 等 | 2026-12-26 v1，技术报告 | 9B VLM 配拓扑记忆、真实错误回放训练与独立 PointGoal 控制器，在语言导航中规划、观测、回溯。 | [作者仓库](https://github.com/Evoverse-Lab/Narua-0)发布路线图仍将代码、权重及训练管线标为待发布；作者 R2R-CE/RxR-CE 模拟成功率 71.5%/73.3%，另有四足定性实机演示，不当作自主导航可运行基线。 |
+| [eRFFKooP](https://arxiv.org/abs/2612.46728)，Evelyn D’Elia 等 | 2026-12-29 v1，审稿中预印本 | 等变随机傅里叶特征与闭式 Koopman 近似提供训练特权状态预测，对 actor/critic 引入对称约束。 | [正文](https://arxiv.org/html/2612.46728v1)作者在两种四足、四任务评估，其中一项为 Go2 真机；镜像任务零样本迁移，双足平衡任务相对 Koopman 自编码方法训练时间少 11%。[项目页](https://erffkoop.github.io/)代码入口当前未给出实际仓库；不保证 M20 横移、轮足切换或训练提速。 |
+| [InstantWAM](https://arxiv.org/abs/2612.46840)，Guiyi Wu、Siyuan Xu | 2026-12-29 v1，作者标注 ICLR 2027 接收 | 不反复从噪声生成整段轨迹，而把未执行动作后缀带入下一次生成、按观测进行单步修正。 | [正文](https://arxiv.org/html/2612.46840v1)作者平均网络调用 10→1.62，规划调用加速 3.19 倍、按回合规划加速 2.47 倍，RoboTwin 成功率 91.27% 对 10 步 FastWAM 91.83%。不是电机闭环端到端延迟；官方公开代码及许可未核实。 |
+
+**复现及评分补注**：VineSLAM 的 [06_14B_Jackal 公共数据回放脚本](https://github.com/INESCTEC/vineslam/blob/9d6667d925af1188050d65affcaee0b5903915dc/benchmarks/README.md)在 12-29 核验的 release 快照之后加入；用一致的 checkout 与安装 overlay，按[数据清单](https://github.com/UCR-Robotics/Citrus-Farm-Dataset/blob/main/dataset_file_list.yaml)仅选 base bag、odom bag 与 RTK CSV。保持 GNSS 禁用，RTK 天线位置评分独立；[上游 coverage](https://github.com/INESCTEC/vineslam/blob/9d6667d925af1188050d65affcaee0b5903915dc/benchmarks/evaluate.py#L158-L189)是首末估计覆盖范围，不限制内部插值间隔。另报带最大插值间隔的全参考覆盖率和最长位姿间隔。ApexNav Jazzy 的[轨迹接口](https://github.com/Robotics-STAR-Lab/ApexNav/blob/ca557e100cd85b6602a0a1c48eb0c35c390ae825/src/planner/trajectory_manager/src/traj_server.cpp#L337-L348)固定 linear.y 为零，不能作为横移验证基线。
+
+**轮足评分参考（补录旧源码）**：[Go2-W goal driving 示例](https://github.com/darshmenon/quadruped-robotics-stack/blob/9ea406a430a9ca8ff154d98569cff49521d7e61b/training/wheeled/README.md)（2026-12-24 固定版本）为平地 MuJoCo、固定腿姿态、前进和转向双动作；作者两训练种子在同一 30 个评估种子上分别到达 29/30、25/30，跌倒 1/30、4/30。[环境判定](https://github.com/darshmenon/quadruped-robotics-stack/blob/9ea406a430a9ca8ff154d98569cff49521d7e61b/training/wheeled/go2w_goal_env.py#L34-L45)允许到达与跌倒重叠，也可同时超时，不能将到达数直接当作直立完成数。模型资产未随 MIT wrapper 发布许可，不列可运行基线。以上均为源码或文献核验，未安装、训练、运行上游，未新增 manifest。
+
 ## 更新记录
 
 - 2026-11-17：首次建立研究索引；记录 2 篇 2026 年 11 月论文的待发布代码状态，
@@ -424,3 +441,5 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 - 2026-12-29：新增 VineSLAM v3、Preseasoned-SLAM、WAM-vs-VLA、MWMs 与 PLATO 公开实现的链接，记录农业公开数据误差、跨会话评估与世界动作模型对照的证据边界。
 
 - 2026-12-30：补录 ApexNav Jazzy、ORA、OmniRUA 源码；追踪 SmartPNT-WLR、Gravity-Anchored Tilt Correction、CRISP-SLAM、SLALOM、MimicDuo，区分公开实现和研究数据、受限许可及在线证据。
+
+- 2026-12-31：新增 MapNavBench、SurfInst-GS、Selection Regret、WoRV-0 公开实现；追踪 VGN、Narua-0、eRFFKooP、InstantWAM，补充两项已有目录限制和轮足评分旧源码参考。

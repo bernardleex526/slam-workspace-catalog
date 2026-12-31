@@ -1,6 +1,6 @@
 # 机器人算法导航：从感知到行动
 
-最近维护：**2026-12-30**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
+最近维护：**2026-12-31**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
 
 来源与版本依据见 [核验快照](SOURCES.md)。
 
@@ -42,7 +42,8 @@
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
-| [VineSLAM v3](https://github.com/INESCTEC/vineslam) | 农业重复行场景的粒子滤波、6DoF 扫描到地图校正和可选位姿图；支持建图后长期定位及 2D 栅格输出。 | [GPL-3.0-or-later](https://github.com/INESCTEC/vineslam/blob/master/LICENSE)；商业许可另询上游 | 主支持 Humble，需 3D LiDAR 与轮里程计，IMU/GNSS 可选；GTSAM 用于回环。v2 地图不能直接获得 v3 完整配准，宜重新建图。优先选公开 CitrusFarm 小序列，不假定 MID-360L 或温室重复行实测效果。 |
+| [SurfInst-GS](https://github.com/zhenzhongcao/SurfInst-GS) | RGB-D 高斯稠密 SLAM，以表面约束和紧凑实例特征建图，另做离线语义净化与场景编辑。 | [主体 MIT](https://github.com/zhenzhongcao/SurfInst-GS/blob/6a2b43cac44e7ed3da77f096227426fdc84d1eb9/LICENSE)；CUDA 子模块、模型和数据另核 | [固定版本](https://github.com/zhenzhongcao/SurfInst-GS/tree/6a2b43cac44e7ed3da77f096227426fdc84d1eb9)使用两个 Conda 环境、Replica RGB-D；作者 RTX 5090 D 上 room0 双进程显存峰值 15.97 GB，非 12 GB 卡实测。在线建图和离线语义结果分开，不是 LiDAR 或 ROS 2 导航替代。 |
+| [VineSLAM v3](https://github.com/INESCTEC/vineslam) | 农业重复行场景的粒子滤波、6DoF 扫描到地图校正和可选位姿图；支持建图后长期定位及 2D 栅格输出。 | [GPL-3.0-or-later](https://github.com/INESCTEC/vineslam/blob/master/LICENSE)；商业许可另询上游 | 主支持 Humble，需 3D LiDAR 与轮里程计，IMU/GNSS 可选；GTSAM 用于回环。v2 地图不能直接获得 v3 完整配准，宜重新建图。优先选 [06_14B_Jackal benchmark](https://github.com/INESCTEC/vineslam/blob/9d6667d925af1188050d65affcaee0b5903915dc/benchmarks/README.md)（较 release 快照更新的版本）；GNSS 禁用，RTK 天线位置仅用于评分。[覆盖率](https://github.com/INESCTEC/vineslam/blob/9d6667d925af1188050d65affcaee0b5903915dc/benchmarks/evaluate.py#L158-L189)仅看首末时间戳，另报限间隔覆盖率和最长位姿输出间隔。不假定 MID-360L 或温室重复行实测效果。 |
 | [Preseasoned-SLAM](https://github.com/tentothepowerof3/preseasoned_slam) | RGB-D 单会话语义 SLAM 与跨会话实例关联，输出物体身份、位姿及新增/移除/移动变化；适合长期语义地图。 | [主体 MIT](https://github.com/tentothepowerof3/preseasoned_slam/blob/main/LICENSE)；YOLOE/Ultralytics AGPL-3.0、DINOv3 等另核 | Ubuntu 22.04/Python 3.11/CUDA，作者报告 SLAM 使用 12–18 GB 显存；跨会话匹配约 5 GB。配套 [Seasoned Place](https://huggingface.co/datasets/Y-Jang/seasoned-place) 数据 CC BY-NC-SA 4.0、854 GB，不同于商用许可；先选一对会话，不是自主导航控制器。 |
 | [FAST-LIO2](https://github.com/hku-mars/FAST_LIO) | LiDAR + IMU；迭代滤波式 LIO，适合作为实时里程计/建图基线。 | GPL-2.0 | 已有工作区；不能把里程计误当作带全局回环的完整 SLAM，检查雷达点时间和 IMU。 |
 | [SANA-map](https://github.com/Travimadox/SANA-map) | 文本提示指定作物类别，把 RGB-D 与外部位姿融合成米制多通道俯视语义图；适合温室作物行与障碍层研究。 | [代码 MIT](https://github.com/Travimadox/SANA-map/blob/main/LICENSE)；依赖另核 | 示例需 CUDA 和 ZED SDK，可用 ZED 2i 或录制的 SVO。公开实现不含论文导航策略或评估代码；位姿漂移会扭曲地图。[当前代码](https://github.com/Travimadox/SANA-map/blob/main/sana_map/run.py#L819-L878)按邻帧平移小于 1 cm 复用掩膜，不检查偏航或掩膜年龄；慢移和原地转向先做新鲜掩膜对照。不替代 SLAM 或局部避障。 |
@@ -79,7 +80,7 @@
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
-| [ApexNav（ROS 2 Jazzy）](https://github.com/Robotics-STAR-Lab/ApexNav/tree/ros2-jazzy-latest) | 零样本按物体类别寻目标，语义融合与自适应探索边界；逐观察调用 PlanStep，检查 episode、步数和时间戳，重复相同请求返回缓存动作。 | [GPL-3.0](https://raw.githubusercontent.com/Robotics-STAR-Lab/ApexNav/ros2-jazzy-latest/LICENSE)；模型和数据另核 | 官方 12-21 新分支，[Lite](https://github.com/Robotics-STAR-Lab/ApexNav/tree/ros2-jazzy-lite) 使用 YOLOE、MobileCLIP/CLIP。Ubuntu 24.04 x86-64、Docker、NVIDIA GPU；28 个公开示例回合不等于完整 HM3Dv2，真值掩膜诊断与实际模型推理分开；非 Nav2 插件或多步语言指令。 |
+| [ApexNav（ROS 2 Jazzy）](https://github.com/Robotics-STAR-Lab/ApexNav/tree/ros2-jazzy-latest) | 零样本按物体类别寻目标，语义融合与自适应探索边界；逐观察调用 PlanStep，检查 episode、步数和时间戳，重复相同请求返回缓存动作。 | [GPL-3.0](https://raw.githubusercontent.com/Robotics-STAR-Lab/ApexNav/ros2-jazzy-latest/LICENSE)；模型和数据另核 | 官方 12-21 新分支，[Lite](https://github.com/Robotics-STAR-Lab/ApexNav/tree/ros2-jazzy-lite) 使用 YOLOE、MobileCLIP/CLIP。Ubuntu 24.04 x86-64、Docker、NVIDIA GPU；28 个公开示例回合不等于完整 HM3Dv2，真值掩膜诊断与实际模型推理分开；非 Nav2 插件或多步语言指令；Habitat PlanStep 输出离散动作，独立[轨迹控制器](https://github.com/Robotics-STAR-Lab/ApexNav/blob/ca557e100cd85b6602a0a1c48eb0c35c390ae825/src/planner/trajectory_manager/src/traj_server.cpp#L337-L348)仅发前进/转向，linear.y 固定为 0，不作为 Nav2 横移基线。 |
 | [Reeds–Shepp Marching](https://github.com/IbrahimSquared/reeds-shepp-marching) | 在二维占据栅格上为可前进、倒车且受最小转弯半径约束的底盘生成路径；C++20，规划方向不量化。 | [主体 Apache-2.0](https://github.com/IbrahimSquared/reeds-shepp-marching/blob/main/LICENSE)；第三方依赖另核 | 非 Nav2 即插即用插件；仅检查中心轨迹与栅格相交，不自动膨胀地图，也不验证车体轮廓。适合和 Smac Hybrid 做离线对照，不支持横移。 |
 | [Nav2（Smac / MPPI / RPP）](https://github.com/ros-navigation/navigation2) | ROS 2 导航系统，整合全局规划、控制器、行为树和恢复；工程选型入口。 | 多许可，按包核验 | Smac、MPPI、Regulated Pure Pursuit 是不同插件路线；需要地图/定位、costmap、TF 和底盘接口。 |
 | [MoveIt 2](https://github.com/moveit/moveit2) | 机械臂运动规划、运动学与碰撞检测框架；连接规划器和控制器。 | BSD-3-Clause（依赖另计） | 选择对应 ROS 发行版分支；需要 URDF/SRDF、关节约束和控制器。 |
@@ -120,6 +121,7 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
+| [WoRV-0](https://github.com/worv-ai/WoRV-0) | 9B VLM 通过对话保留历史，输出文本关键位姿及反馈期限，独立执行器将其转换为关节目标；没有独立动作头。 | [代码 Apache-2.0](https://github.com/worv-ai/WoRV-0/blob/469e6be1f089e98f646222cebb95abcc3bc0ad90/LICENSE)；[9B 权重](https://huggingface.co/worv-ai/WoRV-0-9B)为 CC BY-NC 4.0，非商业 | 12-30 发布推理与 RoboMME 评估代码。BF16 权重约 18 GB，另需 KV 缓存；作者 80 GB H100/H200 仿真评估，20 Hz 执行器不是 VLM 推理频率。非完整底层控制器或 B601 真机适配。 |
 | [ORA（Open Robot-Use Agents）](https://github.com/fast-rua/ORA) | 可编程机器人使用代理，通用语言模型写短程序或调用感知、规划工具，记录可回放轨迹；不需要训练 VLA。 | [Apache-2.0](https://github.com/fast-rua/ORA/blob/main/LICENSE)；第三方通知、模型与数据另核 | 作者建议单卡 32 GB 以上，模型 API 另计费；先用合成机器人或仿真。RoboDojo 决策预算成功率 39.9% 与遵守模拟步数上限的 10.6% 不同；不是独立安全控制器。 |
 | [OmniRUA](https://github.com/boss-server-ops/OmniRUA) | 全双工语音与持续视觉监控的机器人使用代理，早退、异步 KV 补全及中断回滚；用于语言交互和重规划，不是低层 VLA 伺服。 | [Apache-2.0 代码](https://github.com/boss-server-ops/OmniRUA/blob/main/LICENSE)；[9B 权重](https://huggingface.co/heart666888/OmniRUA-9B)标 Apache-2.0，其他条款另核 | 9B BF16 作者约 21.7 GB 显存、RTX 5090；发布代码与模型需按接口适配。发出停止命令的时延不等于机械停止时间，先离线事件回放，独立保留物理急停。 |
 | [LeRobot v0.7.0](https://github.com/huggingface/lerobot/releases/tag/v0.7.0) | Hugging Face 的机器人学习工具库，不是单一算法；整合数据、策略训练、交互式 rollout 与远程推理 | [代码 Apache-2.0](https://github.com/huggingface/lerobot/blob/v0.7.0/LICENSE)；具体模型/数据另核 | [官方发布说明](https://huggingface.co/blog/lerobot/lerobot-release-v070) 发布于 2026-11-05，本轮为补录；包含数据流式训练和 world-action-model 接口，不代表所有模型或硬件已在本仓库运行 |
@@ -157,6 +159,8 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
+| [MapNavBench](https://github.com/muxin-zhou/MapNavBench) | 地图抽象与环境变化的独立对照，统一 MCP 观察、动作、定位提示和通路封闭探针，适合作为地图过期／重定位诊断参考。 | [代码 MIT](https://github.com/muxin-zhou/MapNavBench/blob/c5b7d04a34471be48db0561e38cf661c4acd8285/LICENSE)；[数据与第三方资产](https://muxin-zhou.github.io/MapNavBench/)各自许可，GRScenes 含非商用限制 | Python 3.13；可先 CPU conformance（无需 GPU/API key），完整 3D 场景另需 Isaac Sim 5.1、检查点和模型 API。1,120 回合主要是参考载体的地图阶梯和封路探针，非九种机器人真机验证；已知位姿是诊断特权。 |
+| [Selection Regret](https://github.com/dongdongbh/selection-regret) | 审核评估器选出的机器人策略与人工参考最优策略的差距，而不是只看排序相关性；输出选择后悔值、置信区间与并列情况。 | [代码 MIT](https://github.com/dongdongbh/selection-regret/blob/c237530f4021dbe6cf63d8a44da1877110c20674/LICENSE)，[作者派生数据 CC BY 4.0](https://github.com/dongdongbh/selection-regret/blob/c237530f4021dbe6cf63d8a44da1877110c20674/LICENSE-DATA)；外部数据另核 | Python 3.12；已有评分可用 CPU 重算，重评图像需要原数据、权重与大显存。先冻结同组回合、成功定义与人工参考；不是直接适配轮足的 PPO 评价器。 |
 | [Open Navigation Robotics Workload Benchmark](https://github.com/open-navigation/opennav_robotics_workload_benchmark) | 将 Gazebo 传感器仿真与待测板卡分离，对 Nav2、VLM、模拟驱动负载并发测量，提供日志和分析代码。 | [代码与数据 Apache-2.0](https://open-navigation.github.io/opennav_robotics_workload_benchmark/methodology/) | [固定版本](https://github.com/open-navigation/opennav_robotics_workload_benchmark/tree/432745c821e944dcddf3b606cf9dd0419f809016)；15 分钟模拟叉车，不是物理机器人或 GB10/Orin NX 测试；同后端与平台优化版本须分别比较，不能用仅超时警告统计代表全量规划延迟。 |
 | [Greenhouse Robotics Benchmark v1.2.0](https://github.com/FerCanAra/robotics_benchmark_greenhouse/tree/v1.2.0) | 温室固定先验地图的 Nav2 全局规划及控制对照，Category 3 提供 Lazy Theta*、Smac 2D、NavFn。 | [BSD-3-Clause](https://raw.githubusercontent.com/FerCanAra/robotics_benchmark_greenhouse/v1.2.0/LICENSE)；资产另核 | ROS 2 Humble + MVSim；批量测试使用模拟定位。相同输出目录可能复用旧参数的结果；A/B 需冻结参数、地图、镜像及种子，并使用独立目录。不是温室真机测评。 |
 | [Go2 MID-360 Navigation](https://github.com/max-niuniu/go2-mid360-navigation) | FAST-LIO、ICP 定位、Nav2 和桌面进程管理面板；参考建图/定位/导航模式、日志和地图保存交互。 | [主体 BSD-3-Clause](https://raw.githubusercontent.com/max-niuniu/go2-mid360-navigation/5e45b10a167b9519364279e4ff08ee8516dd571b/LICENSE)；模型与依赖另核 | [固定版本](https://github.com/max-niuniu/go2-mid360-navigation/tree/5e45b10a167b9519364279e4ff08ee8516dd571b)为 Humble/Gazebo Classic 仿真；DWB 与平滑器的 y 速度均为零，手动横移不代表自主横移。界面速度有滤波、死区与四舍五入，不用于验收。 |
@@ -231,3 +235,5 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 2026-12-29：新增 VineSLAM v3、Preseasoned-SLAM、WAM-vs-VLA、MWMs 与 PLATO，共 **70 个入口**（含 12 个配套仿真、训练或测试工具）。均为链接收录，出处与硬件边界见[研究索引](../research/README.md)。
 
 2026-12-30：新增 ApexNav Jazzy、ORA 与 OmniRUA，共 **73 个入口**（含 14 个配套仿真、训练、部署或测试工具）；另见[研究索引](../research/README.md)的 M20 Pro 数据与近期论文，未新增 manifest。
+
+2026-12-31：新增 SurfInst-GS、WoRV-0、MapNavBench 和 Selection Regret，共 **77 个入口**（按现有分区统计，含 18 个配套仿真、训练、部署或测试工具）；补充 ApexNav 横移限制及 VineSLAM CitrusFarm 复现入口。研究跟踪见[研究索引](../research/README.md)，未新增 manifest。
