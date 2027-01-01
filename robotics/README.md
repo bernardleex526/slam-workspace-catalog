@@ -1,6 +1,6 @@
 # 机器人算法导航：从感知到行动
 
-最近维护：**2026-12-31**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
+最近维护：**2027-01-01**；初始条目核验于 2026-11-18，新增条目的核验日期见更新记录。这是以官方链接为主的选型入口，不下载、不复制第三方仓库，也不会自动安装模型或依赖。
 
 来源与版本依据见 [核验快照](SOURCES.md)。
 
@@ -145,6 +145,8 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
+| [QMimic](https://github.com/thomasbi1/qmimic) | 扩大 HE-FastSAC 的并行环境、回放池和网络，并根据失败/跟踪误差重采样；用模型无关离策略强化学习训练人形参考动作跟踪。 | [代码 Apache-2.0](https://github.com/thomasbi1/qmimic/blob/3f7f03092df3e9f2b1d3e2eb74a2768044b54737/LICENSE)；[BONES-SEED 数据](https://huggingface.co/datasets/bones-studio/seed)学术非商业、不可再分发，资产另核 | [固定版本](https://github.com/thomasbi1/qmimic/tree/3f7f03092df3e9f2b1d3e2eb74a2768044b54737)需 Linux/JAX、CUDA 12、32 GB 显存、64 GB 内存；作者 10 分钟是 G1 仿真训练内自测首次无失败，独立评估 12.6 分钟 checkpoint 另计评估时间，不是实机或 12 GB GPU 训练证明。 |
+| [Pain Policy](https://github.com/SafeAutonomousIntelligence/pain-policy) | 将关节退化与当下有害载荷分别映射为两类统一观测，以同一控制策略适应模拟的过热、疲劳等故障；提供控制器、策略和逐次记录。 | [自身代码和策略 BSD-3-Clause](https://github.com/SafeAutonomousIntelligence/pain-policy/blob/31ce387b07020046fa438eccb2ab3d50f27bd4c8/LICENSE)；[机器人模型另有许可](https://github.com/SafeAutonomousIntelligence/pain-policy/blob/31ce387b07020046fa438eccb2ab3d50f27bd4c8/LICENSES.md) | [固定版本](https://github.com/SafeAutonomousIntelligence/pain-policy/tree/31ce387b07020046fa438eccb2ab3d50f27bd4c8)Python 3.11，CPU 演示；作者模拟故障加速且幅值为指定范围。不是实机故障检测/安全控制器，不能替代独立电流、温度、碰撞或急停保护。 |
 | [BENI Parkour](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR) | 基于深度图和本体状态的高层 PPO 选择行驶、低姿态穿越和跳跃技能；公开训练/评估代码和模型入口。 | [主体代码 MIT](https://raw.githubusercontent.com/Xuerui-Wang-oss/BENI_PARKOUR/03e832f2ce68d75ccad7422d09a95e52b67d19c9/LICENSE)；模型及第三方条款另核 | [固定版本](https://github.com/Xuerui-Wang-oss/BENI_PARKOUR/tree/03e832f2ce68d75ccad7422d09a95e52b67d19c9)只验证作者的 BENI 仿真；54/80 的布局曾用于 checkpoint 选择，不是完全独立盲测。不是 M20、Go2-W 或 Nav2 控制器。 |
 | [Unitree RL Gym](https://github.com/unitreerobotics/unitree_rl_gym) | Unitree 官方强化学习训练与部署入口，适合四足/人形平台适配。 | BSD-3-Clause | 按机器人型号配置，检查 SDK/仿真版本；不是所有机型共享一个可直接上机策略。 |
 | [legged_gym + RSL-RL](https://github.com/leggedrobotics/legged_gym) | 并行仿真 + PPO 的腿式运动经典基线，适合理解 RL locomotion。 | legged_gym BSD-3-Clause；RSL-RL 另见上游 | 上游已迁向 Isaac Lab，旧仓库有限维护；[RSL-RL](https://github.com/leggedrobotics/rsl_rl) 版本需配套。 |
@@ -155,10 +157,14 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 
 ## 配套仿真与训练平台
 
-以下是实验基础设施，不应计作独立 SLAM/VLA 算法，也不等同于世界模型。
+以下是实验基础设施、教学实现及配套数据入口，不应计作独立已验证的 SLAM/VLA 算法，也不等同于世界模型。
 
 | 项目 / 官方入口 | 适用任务与为什么看它 | 许可快照 | 使用前提与限制 |
 |---|---|---|---|
+| [OpenMotion](https://github.com/Philip-Niu/OpenMotion) | 统一腿式机器人本体、动作语义、控制/物理时钟和任务判据；支持可移植日志、回放及离线对照。 | [核心 Apache-2.0](https://github.com/Philip-Niu/OpenMotion/blob/d13e33f4a00a74a9b6366a86a4d079888b54500c/LICENSE)；第三方模型、策略、运行时另核 | [固定版本](https://github.com/Philip-Niu/OpenMotion/tree/d13e33f4a00a74a9b6366a86a4d079888b54500c)含 CPU 示例和 [4,500 回合归档统计](https://github.com/Philip-Niu/OpenMotion/blob/d13e33f4a00a74a9b6366a86a4d079888b54500c/benchmarks/six_tasks/README.md)复算；重新跑全部仿真需外部资产。8 种双足的六任务结果不等于轮足、真机或所有目录机型验证。 |
+| [gaitos](https://github.com/juanscelyg/gaitos/tree/20d8acd7f24721882cb0035181ad60fad83d7ca7) | ROS 2 Jazzy 下以插件统一 Go2 等腿式机器人 MuJoCo/Gazebo 控制与 ONNX 策略接口；作为 sim-to-sim 参考。 | [代码 Apache-2.0](https://github.com/juanscelyg/gaitos/blob/20d8acd7f24721882cb0035181ad60fad83d7ca7/LICENSE)，机器人模型及资产另核 | [上游横移示例](https://github.com/juanscelyg/gaitos/blob/20d8acd7f24721882cb0035181ad60fad83d7ca7/docs/tutorials/go2_rl.md#L211-L234)只有 +0.4 m/s，未验证双向低速；[runner](https://github.com/juanscelyg/gaitos/blob/20d8acd7f24721882cb0035181ad60fad83d7ca7/gaitos_rl/gaitos_rl/sim2sim.py#L161-L203)的 OK 不设跟踪误差门槛，需核对实际启用 RL 模式。Jazzy CI 定义仅前进冒烟，不代表轮足 Go2-W/M20、Nav2 或真机验收。 |
+| [Glass-LIO](https://github.com/Tim-HW/glass-lio/tree/d6539c525dd4c1fd73d4e4495e66bd6461bcbaa7) | 可阅读的 Livox 视觉无关 LiDAR-IMU 扫描到地图里程计，适合检查 SE(3)、点面配准、逐点去畸变与有限差分。 | [MIT 代码](https://github.com/Tim-HW/glass-lio/blob/d6539c525dd4c1fd73d4e4495e66bd6461bcbaa7/LICENSE)；外部数学子模块与 [Koide 数据](https://zenodo.org/records/14841855)许可分别核对 | ROS 2/Jazzy；[点格式](https://github.com/Tim-HW/glass-lio/blob/d6539c525dd4c1fd73d4e4495e66bd6461bcbaa7/include/glasslio/livox_point.hpp#L13-L33)要求 PointCloud2 FLOAT64 绝对纳秒 timestamp，[同步](https://github.com/Tim-HW/glass-lio/blob/d6539c525dd4c1fd73d4e4495e66bd6461bcbaa7/src/lio/sync.cpp#L33-L76)端点覆盖不排除内部 IMU 大间隔；内置 IMU profile 不等于外置 IMU 标定。教学包无独立轨迹真值，非完整回环 SLAM。 |
+| [UoSM-Campus](https://huggingface.co/datasets/lsk950329/UoSM-Campus) | 手持 MID-360、ZED 2i、HikRobot 的 ROS 2 MCAP 配套数据；LF-02-N 原包 ZED 双目及 IMU 共同掉帧约 2.86 s，Livox 继续。 | 数据卡标 MIT，要求研究使用及引用；外部数据条款另核 | 只选 [原包 8.10 GB](https://huggingface.co/datasets/lsk950329/UoSM-Campus/tree/main/LF-02-N/rosbag_20260118_133722) 和 [ZED 重导出 7.09 GB](https://huggingface.co/datasets/lsk950329/UoSM-Campus/tree/main/LF-02-N/rosbag_svo_reexport)。重导出时钟、采样及总帧数不同，非原生单变量 A/B；FAST-LIVO2+LVBA 为同源伪参考，非独立真值。 |
 | [MapNavBench](https://github.com/muxin-zhou/MapNavBench) | 地图抽象与环境变化的独立对照，统一 MCP 观察、动作、定位提示和通路封闭探针，适合作为地图过期／重定位诊断参考。 | [代码 MIT](https://github.com/muxin-zhou/MapNavBench/blob/c5b7d04a34471be48db0561e38cf661c4acd8285/LICENSE)；[数据与第三方资产](https://muxin-zhou.github.io/MapNavBench/)各自许可，GRScenes 含非商用限制 | Python 3.13；可先 CPU conformance（无需 GPU/API key），完整 3D 场景另需 Isaac Sim 5.1、检查点和模型 API。1,120 回合主要是参考载体的地图阶梯和封路探针，非九种机器人真机验证；已知位姿是诊断特权。 |
 | [Selection Regret](https://github.com/dongdongbh/selection-regret) | 审核评估器选出的机器人策略与人工参考最优策略的差距，而不是只看排序相关性；输出选择后悔值、置信区间与并列情况。 | [代码 MIT](https://github.com/dongdongbh/selection-regret/blob/c237530f4021dbe6cf63d8a44da1877110c20674/LICENSE)，[作者派生数据 CC BY 4.0](https://github.com/dongdongbh/selection-regret/blob/c237530f4021dbe6cf63d8a44da1877110c20674/LICENSE-DATA)；外部数据另核 | Python 3.12；已有评分可用 CPU 重算，重评图像需要原数据、权重与大显存。先冻结同组回合、成功定义与人工参考；不是直接适配轮足的 PPO 评价器。 |
 | [Open Navigation Robotics Workload Benchmark](https://github.com/open-navigation/opennav_robotics_workload_benchmark) | 将 Gazebo 传感器仿真与待测板卡分离，对 Nav2、VLM、模拟驱动负载并发测量，提供日志和分析代码。 | [代码与数据 Apache-2.0](https://open-navigation.github.io/opennav_robotics_workload_benchmark/methodology/) | [固定版本](https://github.com/open-navigation/opennav_robotics_workload_benchmark/tree/432745c821e944dcddf3b606cf9dd0419f809016)；15 分钟模拟叉车，不是物理机器人或 GB10/Orin NX 测试；同后端与平台优化版本须分别比较，不能用仅超时警告统计代表全量规划延迟。 |
@@ -237,3 +243,5 @@ VLA 将视觉、语言映射到动作策略，多用于操作；动作语义、�
 2026-12-30：新增 ApexNav Jazzy、ORA 与 OmniRUA，共 **73 个入口**（含 14 个配套仿真、训练、部署或测试工具）；另见[研究索引](../research/README.md)的 M20 Pro 数据与近期论文，未新增 manifest。
 
 2026-12-31：新增 SurfInst-GS、WoRV-0、MapNavBench 和 Selection Regret，共 **77 个入口**（按现有分区统计，含 18 个配套仿真、训练、部署或测试工具）；补充 ApexNav 横移限制及 VineSLAM CitrusFarm 复现入口。研究跟踪见[研究索引](../research/README.md)，未新增 manifest。
+
+2027-01-01：新增 QMimic、Pain Policy 及 OpenMotion、gaitos、Glass-LIO、UoSM-Campus 四项配套入口，共 **83 个入口**（按现有分区统计，含 22 个配套仿真、训练、部署、教学或测试工具和数据）。新增论文跟踪见[研究索引](../research/README.md)，未新增 manifest。

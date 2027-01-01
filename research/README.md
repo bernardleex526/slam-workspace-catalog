@@ -2,7 +2,7 @@
 
 常用算法与跨领域选型先看 [机器人算法导航](../robotics/README.md)。本页保留具体论文与待发布代码的追踪记录。
 
-最新检索日期：2026-12-31；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
+最新检索日期：2027-01-01；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
 首次补录包含近期论文和较早但目录尚未收录的算法，不等于全部在本日发布。
 
 ## 稠密视觉 SLAM / 3D 基础模型（核验 2026-11-17）
@@ -374,6 +374,28 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 
 **轮足评分参考（补录旧源码）**：[Go2-W goal driving 示例](https://github.com/darshmenon/quadruped-robotics-stack/blob/9ea406a430a9ca8ff154d98569cff49521d7e61b/training/wheeled/README.md)（2026-12-24 固定版本）为平地 MuJoCo、固定腿姿态、前进和转向双动作；作者两训练种子在同一 30 个评估种子上分别到达 29/30、25/30，跌倒 1/30、4/30。[环境判定](https://github.com/darshmenon/quadruped-robotics-stack/blob/9ea406a430a9ca8ff154d98569cff49521d7e61b/training/wheeled/go2w_goal_env.py#L34-L45)允许到达与跌倒重叠，也可同时超时，不能将到达数直接当作直立完成数。模型资产未随 MIT wrapper 发布许可，不列可运行基线。以上均为源码或文献核验，未安装、训练、运行上游，未新增 manifest。
 
+## 运控训练、时钟诊断、动态导航与 WAM 回放（核验 2027-01-01）
+
+本轮查阅 [arXiv Robotics](https://arxiv.org/list/cs.RO/new) 与 [Computer Vision](https://arxiv.org/list/cs.CV/new) 2026-12-31 公告。首次提交日按论文记录，配套工程与数据为补录。
+
+| 工作 / 作者 | 论文 / 版本日期 | 核心思路与适用方向 | 官方代码、许可与验证边界 |
+|---|---|---|---|
+| [QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy Reinforcement Learning](https://arxiv.org/abs/2612.49114)，Thomas Bi、Carmelo Sferrazza、Raffaello D’Andrea | 2026-12-30 v1，预印本 | 将 HE-FastSAC 扩展至 32,768 并行环境和约 32M 回放样本，以训练内失败和跟踪误差调整动作采样；无需世界模型或仿真器梯度。 | [Apache-2.0 源码](https://github.com/thomasbi1/qmimic/tree/3f7f03092df3e9f2b1d3e2eb74a2768044b54737)，[项目页](https://thomasbi.me/qmimic/)；作者 RTX 5090 的 10 个种子均在 10 分钟内首次训练内自测无失败；固定版本 README 的独立 MuJoCo Warp 评估在 12.6 分钟 checkpoint 为 10/10，无失败，评估约另需四分钟/检查点，且后续仍有偶发失败。训练使用同一动作集，不是未见动作或硬件测试。BONES-SEED 非商业学术条款；32 GB GPU。 |
+| [Pain as a Common Interface Between Failure Models and Robot Policies](https://arxiv.org/abs/2612.47391)，Andrey Morozov | 2026-12-29 v1，预印本 | 将不同关节退化和瞬时危险载荷转为统一观测，供 RL、模仿或优化控制器研究故障适应。 | [BSD-3-Clause 自身代码、策略及结果](https://github.com/SafeAutonomousIntelligence/pain-policy/tree/31ce387b07020046fa438eccb2ab3d50f27bd4c8)，机器人模型许可另计。作者六种机器人、八种故障模型均为仿真，退化过程人为加速，任务准确性和碰撞表现有代价；不能替代实体独立保护。 |
+| [OpenMotion: Open Infrastructure for Building and Benchmarking Legged Controllers](https://arxiv.org/abs/2612.47947)，Philip Niu、Xiaofeng Han、Sylvie Pan、Yang Wang | 2026-12-30 v1，预印本 | 将本体、控制器、动作语义、时钟和任务完成标准做成可检查接口；分开存活与任务完成，用相同初始条件比较。 | [Apache-2.0 核心](https://github.com/Philip-Niu/OpenMotion/tree/d13e33f4a00a74a9b6366a86a4d079888b54500c)，支持 CPU 示例和已归档 90 个统计单元的复算；作者 8 种双足、15 配置、6 任务各 50 起点，共 4,500 次仿真。全量重跑需第三方模型、权重与运行时，不能将归档复算视为重新训练。 |
+| [gaitos](https://github.com/juanscelyg/gaitos/tree/20d8acd7f24721882cb0035181ad60fad83d7ca7) | [作者公告](https://discourse.openrobotics.org/t/gaitos-a-ros-2-framework-for-legged-robots-go2-r1-nao-with-mujoco-gazebo-vendor-interface-emulation-and-learned-policies/61303)，本轮补录固定 Jazzy 版本 | 标准腿式 Go2 的 MuJoCo/Gazebo 与 ONNX 控制接口参考，代码 Apache-2.0，资产另计。 | [教程](https://github.com/juanscelyg/gaitos/blob/20d8acd7f24721882cb0035181ad60fad83d7ca7/docs/tutorials/go2_rl.md)只有正向 0.4 m/s 横移；[判定](https://github.com/juanscelyg/gaitos/blob/20d8acd7f24721882cb0035181ad60fad83d7ca7/gaitos_rl/gaitos_rl/sim2sim.py#L161-L203)只以高度、倾角和活跃模式判断失败，打印跟踪误差不代表通过该指标；[Go2 配置](https://github.com/juanscelyg/gaitos/blob/20d8acd7f24721882cb0035181ad60fad83d7ca7/gaitos_description/robots/go2_description/config/go2.yaml#L153-L174)默认站立加 Twist 转经典控制，验证学习策略须显式选择 locomotion_rl；[CI 脚本](https://github.com/juanscelyg/gaitos/blob/20d8acd7f24721882cb0035181ad60fad83d7ca7/.github/scripts/smoke.py#L109-L131)仅前进命令，未核验 CI 实际通过。 |
+| [Glass-LIO](https://github.com/Tim-HW/glass-lio/tree/d6539c525dd4c1fd73d4e4495e66bd6461bcbaa7) | 本轮补录固定实现，教学工程 | 逐点 gyro 去畸变、体素平面 ICP、SE(3) Gauss–Newton；[测试包脚本](https://github.com/Tim-HW/glass-lio/blob/d6539c525dd4c1fd73d4e4495e66bd6461bcbaa7/scripts/download_bag.sh#L19-L27)指向 Koide [Zenodo 14841855](https://zenodo.org/records/14841855) 数据 CC BY 4.0。 | 代码 MIT；[PointCloud2 格式](https://github.com/Tim-HW/glass-lio/blob/d6539c525dd4c1fd73d4e4495e66bd6461bcbaa7/include/glasslio/livox_point.hpp)为绝对纳秒，内置 IMU 标定不能直接套用外置 IMU。[同步端点门槛](https://github.com/Tim-HW/glass-lio/blob/d6539c525dd4c1fd73d4e4495e66bd6461bcbaa7/src/lio/sync.cpp#L33-L76)可漏掉扫描内部缺采样；另记录点时间范围及最大 IMU 间隔。上游测试包没有独立轨迹真值。 |
+| [UoSM-Campus LF-02-N](https://huggingface.co/datasets/lsk950329/UoSM-Campus/tree/main/LF-02-N) | [数据上传版本](https://huggingface.co/datasets/lsk950329/UoSM-Campus/commit/5a32113e2ef0af47bc208de724504e258c550b20)，[数据卡版本](https://huggingface.co/datasets/lsk950329/UoSM-Campus/commit/54a019b6e1d30dedc641c7b10c29e9a7758d61a7)，本轮补录 | 数据卡报告原 ZED 双目、IMU 在约 53 s 处共同中断 2.86 s，原 Livox 持续；另有 ZED-only SVO 重导出。 | MIT 元数据，研究使用及引用要求。[原包 YAML](https://huggingface.co/datasets/lsk950329/UoSM-Campus/blob/main/LF-02-N/rosbag_20260118_133722/metadata.yaml) 130.432 s/58,631 条，每路 3,455 图像；[重导出 YAML](https://huggingface.co/datasets/lsk950329/UoSM-Campus/blob/main/LF-02-N/rosbag_svo_reexport/metadata.yaml) 127.938 s/59,459 条，每路 3,836 图像。相差 381（非 2.86 s 的约 86 个名义帧槽），IMU、QoS 与 SDK 时钟也不同。不能把二者当单变量对照。验证时钟后，在同一 intact 输入上控制删段，分别报连续覆盖、最长间隔和恢复；FAST-LIVO2+LVBA 同源参考非独立真值。 |
+| [When Two Wrongs Almost Make a Right: Systematic Errors in the KITTI Odometry Benchmark](https://arxiv.org/abs/2612.47511)，José Luis Blanco-Claraco | 2026-12-30 v1，预印本 | 分析旋转式 LiDAR 方位角、GPS/INS 外参 yaw、投影及参考轨迹问题；区分数据误差与算法误差。 | [正文](https://arxiv.org/html/2612.47511v1)有 arXiv 附属复算脚本与数据，指向已收录的 [lidar_bag_correction](https://github.com/MOLAorg/lidar_bag_correction)。作者估算 KITTI 周期性方位误差约 0.035°；更正单项可能让分数变差，不代表该角度适用非重复扫描 Livox 或其他设备。此处仅论文追踪，未更改旧工具固定版本或复算。 |
+| [VON-LIO](https://arxiv.org/abs/2612.47951)，Jeongsang Ryu、Hangyo Cho、Cheolhyeon Kwon | 2026-12-30 v1，投稿中预印本 | 利用法向方向及其置信度抑制薄墙两侧错误关联，地图保留双面法向。 | [正文](https://arxiv.org/html/2612.47951v1)在 Newer College、GEODE 17 个序列作纯里程计比较，GEODE 楼梯序列 ATE 较 FAST-LIO2 低约 43%，主要改善薄板遮挡，非一般 SLAM 或 MID-360L 的精度承诺；未核实官方代码。 |
+| [ST-Planner](https://arxiv.org/abs/2612.48026)，Jiadong Yang 等 | 2026-12-30 v1，预印本 | 将预测动态占据纳入时空 ESDF，自适应采样运动原语并优化路径形状与时间。 | [原文](https://arxiv.org/html/2612.48026v1)作者用 MID-360、FAST-LIO2、NUC 11 的差速平台在三个场景各 10 次，规划 P95 17.37–24.70 ms，另有感知与执行耗时；113 m 场景使用人工指定航点。代码待发布，不是轮足侧移或安全认证。 |
+| [RG-VLN / HiNav](https://arxiv.org/abs/2612.47997)，Jiaru Zhong 等 | 2026-12-30 v1，预印本 | 用相同轨迹、路线释义和欠指定请求区分词汇变化及目标推断难度；请求推理器输出分层文本指引供 VLN 执行。 | [原文](https://arxiv.org/html/2612.47997v1)含 MP3D/HM3D 6,000+ 回合；Go2 真机为 D435 + Jetson 通信 + RTX 4090 服务端的演示，平均每步 457 ms、离散动作，不是板端连续轨迹或动态重规划验证。未核实完整代码及数据的公开许可。 |
+| [Do Successful World Model Rollouts Survive Action Replay?](https://arxiv.org/abs/2612.47436)，Bojun Long 等 | 2026-12-29 v1，预印本 | 固定初始状态，将 WoVR 视觉反馈下生成的动作序列在 LIBERO 回放，并对照可实时获取模拟器观测的原策略。 | [正文](https://arxiv.org/html/2612.47436v1)表 1：视觉接受 3,207/4,500，其中 865/3,207 回放失败（27.0%）；这些失败对应状态下 617/865 闭环成功。保存状态非完整内部变量，不是现实执行失败率。未核实完整公开实现；不要以生成视频完成代替物理验证。 |
+| [TideWAM](https://arxiv.org/abs/2612.47704)，Wanruo Zhang 等 | 2026-12-30 v1，预印本 | 1B 世界动作模型，用压缩记忆及动作条件路由分别处理空间参考、交互记忆和未来预测。 | 作者摘要报告 RMBench 85.56% 平均成功及双臂测试，未核实公开代码/权重、运行显存；代码声明接收后发布。小参数量不等于端侧达标。 |
+| [WeaveWAM](https://arxiv.org/abs/2612.48085)，Guanjie Chen 等 | 2026-12-30 v1，技术报告 | 用公开人类/机器人数据预训练、中训练，约 31B 因果 WAM 稀疏视觉目标与闭环动作解耦。 | [项目页](https://guanjiechen118.github.io/WeaveWAM/)作者 RoboTwin 10,000 回合 96.37%，实体双臂两项任务 18/20、16/20；W4A16 RTX 5090 峰值 25.30 GiB，并非 12 GB GPU 或 B601 验证。RoboDojo 含内部示范及评估集推理配置选择，属探索性；未核实公开代码和权重许可。 |
+
+仅核验链接、文档、源码与小元数据；未下载大型权重或数据、未安装或运行上游、未新增 workspace manifest。
+
 ## 更新记录
 
 - 2026-11-17：首次建立研究索引；记录 2 篇 2026 年 11 月论文的待发布代码状态，
@@ -443,3 +465,5 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 - 2026-12-30：补录 ApexNav Jazzy、ORA、OmniRUA 源码；追踪 SmartPNT-WLR、Gravity-Anchored Tilt Correction、CRISP-SLAM、SLALOM、MimicDuo，区分公开实现和研究数据、受限许可及在线证据。
 
 - 2026-12-31：新增 MapNavBench、SurfInst-GS、Selection Regret、WoRV-0 公开实现；追踪 VGN、Narua-0、eRFFKooP、InstantWAM，补充两项已有目录限制和轮足评分旧源码参考。
+
+- 2027-01-01：新增 QMimic、Pain Policy 以及 OpenMotion、gaitos、Glass-LIO、UoSM-Campus 配套入口；追踪 7 项近期论文及研究限制，没有宣称完成上游复现。
