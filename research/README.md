@@ -2,7 +2,7 @@
 
 常用算法与跨领域选型先看 [机器人算法导航](../robotics/README.md)。本页保留具体论文与待发布代码的追踪记录。
 
-最新检索日期：2027-01-01；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
+最新检索日期：2027-01-02；旧条目保留原核验日期，新条目日期见小节。这里记录研究线索，不是评测排名；代码状态是当日快照。
 首次补录包含近期论文和较早但目录尚未收录的算法，不等于全部在本日发布。
 
 ## 稠密视觉 SLAM / 3D 基础模型（核验 2026-11-17）
@@ -23,7 +23,7 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 | 工作 / 作者 | 论文日期 / 出处 | 分类与核心思路 | 官方代码状态 | 目录处理 |
 |---|---|---|---|---|
 | [GenZ-LIO: Generalizable LiDAR-Inertial Odometry Beyond Confined--Open Boundaries](https://arxiv.org/abs/2603.16273)，Daehan Lee 等 | 2026-03-17 v1；2026-10-06 v3，arXiv 标注已被 IEEE T-FR 接收 | LiDAR+IMU 里程计；适应狭窄到开阔环境的尺度变化，结合自适应体素与混合残差 | [作者代码](https://github.com/cocel-postech/genz-lio)，GPL-2.0；官方 Noetic/Humble/Jazzy 接口 | 加入 ROS1/ROS2 `genz_lio`，均为 custom；保留完整 checkout；未编译/运行 |
-| [LIN-SLAM: Lightweight LiDAR--Inertial Neural SLAM for Real-Time Onboard Navigation](https://arxiv.org/abs/2610.21199)，Shiqi Che、Yijie Liu、Shuo Wang、Wenxin Liu | 2026-10-15 v1，RA-L 投稿预印本，非已确认接收 | 几何 LIO 与神经隐式建图、全局优化结合 | 论文明确接收后发布代码；本轮未找到可确认的完整官方实现 | 仅论文追踪，不创建 manifest；作者 Go2/Jetson 实验不等于本仓库实测 |
+| [LIN-SLAM: Lightweight LiDAR--Inertial Neural SLAM for Real-Time Onboard Navigation](https://arxiv.org/abs/2610.21199)，Shiqi Che、Wenxin Liu、Yijie Liu、Shuo Wang、Lei Guo（v2） | 2026-10-15 v1（RA-L 投稿）；2026-12-31 [v2](https://arxiv.org/abs/2610.21199v2)，TIM 投稿预印本，2027-01-02 复核 | IESKF 几何 LIO 前端与神经 SDF 后端、异步关键帧和因果位姿输出结合 | v1 表示接收后发布代码；本轮仍未核实完整官方公开实现 | 仅论文追踪；[v2 表 VII](https://arxiv.org/html/2610.21199v2)报告 Go2/XT16/Orin NX 16 GB：位姿 40 Hz，神经后端 1.25–1.49 Hz，稳态点云到位姿 P95 42.5–45.9 ms，峰值 7.32 GiB。闭合两条路线在线首尾差 0.132/0.050 m，无独立轨迹真值，非 ATE 或其他传感器、8 GB 板卡及本仓库实测。 |
 
 ## Visual-inertial（核验 2026-11-18）
 
@@ -396,6 +396,30 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 
 仅核验链接、文档、源码与小元数据；未下载大型权重或数据、未安装或运行上游、未新增 workspace manifest。
 
+## 批量运动规划、语义目标重查、感知诊断与世界模型（核验 2027-01-02）
+
+本轮查阅 [arXiv Robotics](https://arxiv.org/list/cs.RO/new) 与 [Computer Vision](https://arxiv.org/list/cs.CV/new) 2027-01-01 公告（按首次提交或修订日期标注）；LingBot-Navi 与 FieldStraw6D 为较早工作的补录。
+
+| 工作 / 作者 | 论文 / 版本日期 | 核心思路与适用方向 | 官方代码、许可与验证边界 |
+|---|---|---|---|
+| [tenkai: Throughput-Oriented Batched Sampling-Based Motion Planning on GPUs](https://arxiv.org/abs/2612.49310)，Hirokazu Ishida | 2026-12-30 v1，技术报告 | 针对机械臂构型空间大量问题的 GPU 批量 RRT-Connect；当前固定源码还支持 ERT-Connect。 | [MIT 源码](https://github.com/HiroIshida/tenkai/tree/c40bbf438a8b8ce4b1eeadbdde5c3be8e92b88a4)。[论文](https://arxiv.org/html/2612.49310v1)用 v0.2.0 测试 1,048,576 查询批次，Panda 重复查询 RTX 5090 作者报告约 220 万成功规划/秒、异场景集较单线程 VAMP 160.5 倍；API 时间含传输、不含编译，全部问题可行，采样与直接路径启发不同。吞吐不等于单次规划耗时，不代表在线控制或其他机器人。 |
+| [Scene-aware Navigation with Spatial Memory（LingBot-Navi）](https://arxiv.org/abs/2611.35914)，Huanhang Hu 等 | 2026-11-26 v1，补录 | 以空间记忆完成多模态目标定位、视点与路径预测、局部执行。物体搬移后更新语义有效性，而非只看旧目标到达。 | [固定代码](https://github.com/Robbyant/lingbot-navi/tree/303673236642d44c9786ad8b924b6d9b9fe56c69)与[权重](https://huggingface.co/robbyant/lingbot-navi) Apache-2.0；[完整数据](https://huggingface.co/datasets/robbyant/LingBot-Navi)需同意条款，[测试集](https://huggingface.co/datasets/robbyant/LingBot-Navi-Test)均 CC BY-NC-SA 4.0，第三方物体另核。36 个重建场景、360 静态回合、150 搬移链；Habitat Y-up、XYZW、source_to_habitat，非实机 bag。[论文](https://arxiv.org/html/2611.35914v1)参考执行与学习局部执行分开；搬移重查三策略软件版本不同，不是单因素因果比较。评分需核对完整 scene/episode 键及失败分母，[summarizer](https://github.com/Robbyant/lingbot-navi/blob/303673236642d44c9786ad8b924b6d9b9fe56c69/close_loop_test/summarize.py)数量相同不保证成员正确，episode-equal 子任务率不同于 pooled 或整回合成功。 |
+| [The Weight of Intelligence: How Many Experts Does a Robot Need?](https://arxiv.org/abs/2612.51082)，Zaijia Yang 等 | 2026-12-31 v1，预印本；WoI-RUA | 在机器人使用代理上保留调用最多的 MoE 专家，以减少参数驻留和模型加载负担，保留原路由计算。 | [固定 Apache-2.0 工程](https://github.com/NVlabs/USDCraft/tree/c53aa8e3659e173bbace94bd12f21953c8867fb2)。[论文](https://arxiv.org/html/2612.51082v1)DeepSeek V4.1 Flash 384→128 专家，500 个 RoboTwin 回合成功率 57.6%→56.0%，进一步到 64 为 11.0%；不能推广到其他任务或 MoE。作者单卡 5090 测的是模型服务 29.8 GiB 显存峰值，另需模拟器/感知和模型下载，非真机控制时延。 |
+| [From Simulation to the Real-World: An In-Field 6D Pose Dataset and Baseline for Robotic Strawberry Harvesting（FieldStraw6D）](https://arxiv.org/abs/2606.11381)，Woojung Son 等 | 2026-06-09 v1、09-08 v4；11-30 数据 v1.1 修正，本轮补录 | 通过 PnP、COLMAP 度量重建和人工 3D 框得到田间成熟草莓 RGB/位姿标注；每株植物数据同属一个拆分。 | [CC BY 4.0 数据卡](https://huggingface.co/datasets/WoojungSon/FieldStraw6D)及[固定 v1.1 修正](https://huggingface.co/datasets/WoojungSon/FieldStraw6D/commit/dd22d0b6431d4e7406cdc67fcd162b78eed4a83c)消除局部 x 镜像，保留中心和 stem +z；错误转置仍可给出单位轴，需分别核验 determinant、行向量约定与坐标变换。[test 目录](https://huggingface.co/datasets/WoojungSon/FieldStraw6D/tree/dd22d0b6431d4e7406cdc67fcd162b78eed4a83c/test)含小元数据，无需全量 5.49 GB。[作者 pipeline](https://github.com/wjson2435/FieldStraw6D-pipeline/blob/2f3961b4baee4c9b425e19d53b6a4b856fb7e239/05_build_dataset.py#L66-L95)已包含 v1.1 旋转约定，代码许可未核实；非机械手接触、抓取成功或其他作物真值。 |
+| [NYU-FrodoBots-27K](https://arxiv.org/abs/2612.50803)，Jiahao Ren 等 | 2026-12-31 v1，预印本 | 真实小型人行道机器人日志，按事件与跨日期路线组织；用因果视觉窗口评分翻倒预警，对比同地点其他经过。 | [官方项目与预览](https://ai4ce.github.io/NYU-FrodoBots-27K/)数据仅非商业，未核实全量下载或训练实现。[论文](https://arxiv.org/html/2612.50803v1)作者冻结 V-JEPA 2 特征训练探针，按机器人留出，一秒提前 AUROC 0.732，不能当真实报警准确率；报警匹配、误报、延迟需独立报告。候选事件只在子集检测，真实视频不是新闭环导航/制动实测。 |
+| [Frozen Reflexes and Episodic Subgoals: Zero-Shot Hierarchical Control with a Compact JEPA](https://arxiv.org/abs/2612.49238)，Olivier Sagit | 2026-12-30 v1，预印本；OS-JEPA | 在 MiniGrid 独立训练预测、局部反射与情景子目标图；检测各模块是否真的参与控制。 | [公开实现及归档结果](https://github.com/osagit/OS-JEPA/tree/1386e67e586e3e2ea37ef4c5359bd892c40b4a5a65754cda4d13efb44b1f7e74)，CC BY-NC 4.0，非商业。作者五个新训练种子、九个任务共用开发期布局；八任务成功率 100%，FourRooms 符号/RGB 64.0%/66.8%。[论文](https://arxiv.org/html/2612.49238v1)参考版不调用预测器，预测先验反有错误障碍判断；格子撞墙只损失一步，不可外推硬件避障或比较全部 PPO。 |
+| [Test-Batch Leakage in Cross-Image Visual Place Recognition](https://arxiv.org/abs/2612.49549)，Azwad Raza Chowdhury | 2026-12-31 v1，预印本 | 检测跨图像注意力模型测试时 query/database 批次因对应顺序匹配而引入的泄漏；区分冷启动与真实时序上下文。 | [论文](https://arxiv.org/html/2612.49549v1)只打乱 query 顺序，三种模型在 AmsterTime/SPED/Nordland Recall@1 下降 2–19 个百分点；Nordland 亦含路线上下文，不能判定所有跨图注意力无效。匿名代码数据链接本次 HTTP 401，未确认公开许可/实现；仅研究追踪。 |
+| [QR-DOV: A DeepONet-Aided Unscented Kalman Filter for Quadrupedal Robot Navigation](https://arxiv.org/abs/2612.50035)，Gal Versano、Itzik Klein | 2026-12-31 v1，预印本 | 从关节、足端接触及 IMU 估计连续体速度，以速度约束更新误差状态 UKF。 | [原文](https://arxiv.org/html/2612.50035v1)用 ANYmal-D GrandTour/室内 Go2 已有记录交叉验证，作者平均 PRMSE 较腿里程计低 43.9%；推理阶段将预测绝对横向速度小于 0.04 m/s、垂向小于 0.02 m/s 清零，可能压掉真实低速横移，阈值系 GrandTour 试调后迁移。不是横移验收、绝对航向参考或在线实机验证，未核实代码。 |
+| [SCGNav](https://arxiv.org/abs/2612.49811)，Wei Li 等 | 2026-12-31 v1，预印本 | 将目标语义优先级与方位、可见性、路径约束结合选择 frontier；复查锁定实例类别/一致性/距离，失败回到探索。 | 作者使用固定预训练 Qwen3-VL-8B-Instruct，HM3D-v2 SR/SPL 78.50%/40.10%，MP3D 47.56%/22.29%；基准数据并非实体机器人运行，未核实官方公开实现、模型接入和时延。 |
+| [OGAM-VO: Real-Time Stereo Visual Odometry with Learned Stereo Edges on Sparse Patches](https://arxiv.org/abs/2612.50580)，Tolga Demirdal 等 | 2026-12-31 v1，预印本 | 扩展稀疏 patch 跟踪，采用专门极线相关编码器、同帧右目匹配恢复度量尺度；固定图结构与自适应迭代。 | [论文](https://arxiv.org/html/2612.50580v1)在 16 个 M3ED 腿式机器人序列平均 ATE 0.166 m，Jetson AGX Orin 作者报告实时；双目标定和数据处理具体，KITTI 榜单另用九次轨迹平均，非相同在线计算。作者[代码入口](https://github.com/shadymeowy/ogam-slam)本次为空仓库，等待实现与权重。 |
+| [EchoLoco](https://arxiv.org/abs/2612.50194)，Siyuan Fan 等 | 2026-12-31 v1，预印本 | 用执行模型估计冻结全身跟踪器实际完成的平面位移、预测与反馈修正运动规划误差；不重训原规划器或 tracker。 | [原文](https://arxiv.org/html/2612.50194v1)三跟踪器 MuJoCo，20 ms 未建模执行延时需额外仿真再拟合；G1 每方法 21 个真机试验、100 个校准短片另分，动捕用于真值及校准。关节反馈不可观测无关节信号的滑移，长时漂移仍累积；不是轮足模型、真机自主避障或完整 ROS 导航；未核实官方代码。 |
+| [RoGE: Benchmarking Robot Adaptation in a Changing World](https://arxiv.org/abs/2612.49708)，Xuanya Zhu 等 | 2026-12-31 v1，预印本 | 从同一策略的已执行共享状态分叉，交叉原/新目标与三种环境状态，检查过去完成的动作是否仍有效。 | [论文](https://arxiv.org/html/2612.49708v1)RoboCasa365 六种厨房活动、36 设置、540 配置，每种子六分支共 3,240 试验；需区分未到达分叉和分叉后失败，非导航实机。作者[仓库](https://github.com/12xyzz/RoGE)本次为空，项目页未可用；只追踪。 |
+| [OpenLAM](https://arxiv.org/abs/2612.49308)，Zuojin Tang 等 | 2026-12-30 v1，技术报告 | 从两帧无动作标注视频提取潜动作表征，辅助世界模型与多本体 WAM/VLA。 | [公开训练/适配代码](https://github.com/primotion-ai/OpenLAM/tree/19f41bcebdd25d62e324b33838c9ae9af8d47db8)与[模型卡](https://huggingface.co/primotion-ai/OpenLAM)；根目录与包配置未确认明确主体代码许可，模型及修改 Gemma 权重有各自上游条款，不按无限制开源收录。作者 21,968 h 视频、1–14B；预训练参考 48 B200×48 h，CPU 特征提取不等于完整部署。 |
+| [LaFree World Model](https://arxiv.org/abs/2612.51122)，Ciem Cornelissen、Sam Leroux、Pieter Simoens | 2026-12-31 v1，预印本 | 先用无动作标签视频学离散潜动作与动态模型，再用少量真实动作标注训练输入层；视觉变化监督避免背景捷径。 | [原文](https://arxiv.org/html/2612.51122v1)四个模拟基准 1% 标注平均 75%；动作 grounding 仍需标签，作者明确未做物理系统验收，最终论文计划发布代码/配置。 |
+| [PiVLA](https://arxiv.org/abs/2612.49205)，Hongyu Lan 等 | 2026-12-30 v1，预印本 | 将视觉、语言、接触融合为物理交互 token，利用安全示范分布及相互作用原型约束动作策略。 | 作者报告六类易损农产品与外观相同、负载不同纸盒两组实体操作，安全成功不等于通用抓取保护；接触和力反馈条件须匹配硬件，不能推断其他作物/夹具效果。代码待接收后发布，未核实公开实现。 |
+
+**评估提示**：将几何路径完成、当前语义目标有效、物体可观测性和最终任务成功分开；缺少当前观测不是目标已搬移的证据。对分叉或重播基准同时核对回合精确键、失败分母及协议。以上只核验官方入口、论文与源码/小元数据，不下载权重或大型数据、不执行上游、不更改 workspace manifest。
+
 ## 更新记录
 
 - 2026-11-17：首次建立研究索引；记录 2 篇 2026 年 11 月论文的待发布代码状态，
@@ -467,3 +491,5 @@ VGGT-SLAM 2.0 的 arXiv 摘要仍写代码将发布，但当前官方仓库已�
 - 2026-12-31：新增 MapNavBench、SurfInst-GS、Selection Regret、WoRV-0 公开实现；追踪 VGN、Narua-0、eRFFKooP、InstantWAM，补充两项已有目录限制和轮足评分旧源码参考。
 
 - 2027-01-01：新增 QMimic、Pain Policy 以及 OpenMotion、gaitos、Glass-LIO、UoSM-Campus 配套入口；追踪 7 项近期论文及研究限制，没有宣称完成上游复现。
+
+- 2027-01-02：新增 tenkai、LingBot-Navi、WoI-RUA、FieldStraw6D、NYU-FrodoBots-27K、OS-JEPA；追踪 9 项近期论文，并在既有 LIN-SLAM 条目更新 v2 设备、速率和误差定义。仅来源核验。

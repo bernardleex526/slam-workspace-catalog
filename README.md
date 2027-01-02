@@ -3,7 +3,7 @@
 机器人算法选型与研究导航，覆盖 **VLN、世界模型、建图、导航、定位、VLA 与运动控制**。
 同时保留按需获取、隔离编译的 SLAM **workspace catalog**，不复制第三方源码。
 
-👉 **先看 [机器人算法分类导航](robotics/README.md)**：83 个选型入口，说明用途、许可、接入前提与限制。
+👉 **先看 [机器人算法分类导航](robotics/README.md)**：89 个选型入口，说明用途、许可、接入前提与限制。
 新领域默认以链接和说明收录，不要求下载完整仓库。原 ROS 1 / ROS 2 / standalone 脚本用法不变。
 
 > 说明：本仓库包含算法链接导航，以及源码工作区目录（catalog + manifests + 管理脚本），
@@ -12,6 +12,8 @@
 > 未来评测框架的接口契约见 [评测接口契约（规划）](#评测接口契约规划)。
 
 ## 最新维护
+
+- 2027-01-02：新增 [tenkai、LingBot-Navi、WoI-RUA、FieldStraw6D、NYU-FrodoBots-27K 与 OS-JEPA](robotics/README.md)，覆盖批量运动规划、语义目标重查、机器人代理、果实姿态、导航事件及小型分层控制诊断。更新 LIN-SLAM v2 及 9 项近期论文的代码和证据状态；详见 [研究追踪](research/README.md)。
 
 - 2027-01-01：新增 [QMimic、Pain Policy、OpenMotion、gaitos、Glass-LIO 与 UoSM-Campus](robotics/README.md)，分别用于运动跟踪、故障感知控制、腿式控制评测、sim-to-sim 接口、教学 LIO 与传感器掉帧诊断。追踪 KITTI 系统误差、VON-LIO、ST-Planner、RG-VLN、世界模型动作回放、TideWAM 和 WeaveWAM；区分作者实验与本目录核验。见 [研究追踪](research/README.md)。
 
